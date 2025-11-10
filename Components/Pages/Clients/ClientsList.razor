@@ -1,0 +1,66 @@
+﻿@page "/clients"
+@using DeliverySystemApp.Models
+@using DeliverySystemApp.Services
+@inject ClientService ClientService
+@inject NavigationManager Navigation
+
+<h3>Клиенты</h3>
+
+<button class="btn btn-primary" @onclick="AddNewClient">Добавить клиента</button>
+
+@if (clients == null)
+{
+    <p>Загрузка...</p>
+}
+else if (!clients.Any())
+{
+    <p>Клиенты не найдены.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Имя</th>
+                <th>Телефон</th>
+                <th>Email</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in clients)
+            {
+                <tr>
+                    <td>@c.FirstName</td>
+                    <td>@c.LastName</td>
+                    <td>@c.Phone</td>
+                    <td>@c.Email</td>
+                    <td>
+                        <button class="btn btn-sm btn-info" @onclick="() => ViewClient(c.ClientId)">Просмотр</button>
+                        <button class="btn btn-sm btn-warning" @onclick="() => EditClient(c.ClientId)">Изменить</button>
+                        <button class="btn btn-sm btn-danger" @onclick="() => DeleteClient(c.ClientId)">Удалить</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<Client>? clients;
+
+    protected override async Task OnInitializedAsync()
+    {
+        clients = await ClientService.GetClientsAsync();
+    }
+
+    private void AddNewClient() => Navigation.NavigateTo("/clients/create");
+    private void EditClient(int id) => Navigation.NavigateTo($"/clients/edit/{id}");
+    private void ViewClient(int id) => Navigation.NavigateTo($"/clients/details/{id}");
+
+    private async Task DeleteClient(int id)
+    {
+        await ClientService.DeleteClientAsync(id);
+        clients = await ClientService.GetClientsAsync();
+    }
+}

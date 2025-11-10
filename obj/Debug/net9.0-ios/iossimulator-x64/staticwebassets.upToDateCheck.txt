@@ -1,0 +1,8 @@
+wwwroot\css\app.css
+wwwroot\css\bootstrap\bootstrap.min.css
+wwwroot\css\bootstrap\bootstrap.min.css.map
+wwwroot\index.html
+D:\PISdelivery\DeliverySystemApp\wwwroot\css\app.css
+D:\PISdelivery\DeliverySystemApp\wwwroot\css\bootstrap\bootstrap.min.css
+D:\PISdelivery\DeliverySystemApp\wwwroot\css\bootstrap\bootstrap.min.css.map
+D:\PISdelivery\DeliverySystemApp\wwwroot\index.html

@@ -1,0 +1,15 @@
+﻿@page "/clientСontrol"
+
+<div>
+    <label class="labelInput" for="search">Имя</label>
+    <input @bind="info" type="text" id="search" />
+
+    <button>Создать нового клиента</button>
+    <button>Изменить данные клиента</button>
+    <button>Удалить клиента</button>
+    <button>Создать нового клиента</button>
+</div>
+@code {
+    string info = string.Empty;
+
+}

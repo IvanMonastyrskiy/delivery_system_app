@@ -1,0 +1,72 @@
+﻿@page "/registration"
+@using DeliverySystemApp.Models
+@using DeliverySystemApp.Services
+@inject RegistrationService RegistrationService
+@inject NavigationManager Navigation
+<style>
+    .registrData{
+        display: grid;
+        place-items: center;
+        margin: auto;
+    }
+    .labelInput{
+        padding-top: 25px;
+    }
+    .regBtn{
+        margin-top: 20px;
+    }
+    .reg{
+        text-align: center;
+    }
+
+</style>
+<h3 class="reg">Регистрация</h3>
+<div class="registrData">
+    <label class="labelInput" for="name">Имя</label>
+    <input @bind="name" type="text" id="name"/>
+
+    <label class="labelInput" for="surname">Фамилия</label>
+    <input @bind="surname" type="text" id="surname"/>
+
+    <label class="labelInput" for="phone">Номер телефона</label>
+    <input @bind="phone" type="text" id="phone"/>
+
+    <label class="labelInput" for="password">Пароль</label>
+    <input @bind="password" type="text" id="password" />
+    
+    <button @onclick = "ValidateData" class="regBtn">Зарегистрироваться</button>
+    <p style="color:red">@error</p>
+
+    <a href="login">Уже есть аккаунт? Войти</a>
+</div>
+@code {
+    private string name = string.Empty;
+    private string surname = string.Empty;
+    private string phone = string.Empty;
+    private string error = string.Empty;
+    private string password = string.Empty;
+    private async Task ValidateData()
+    {
+        if (await RegistrationService.PhoneExistsAsync(phone))
+        {
+            error = "Пользователь с таким номером телефона уже существует";
+            return;
+        }
+
+        if (RegistrationService.CheckRegistrData(name, surname, phone, password))
+        {
+            Employee employee = new Employee();
+            employee.FirstName = name;
+            employee.LastName = surname;
+            employee.Phone = phone;
+            employee.Password = await RegistrationService.HashPassAsync(password);
+            employee.PositionId = 100;
+            await RegistrationService.AddEmployee(employee);
+
+            Navigation.NavigateTo("/login");
+        }
+        else error = "Неправильно введены данные";
+    }
+    
+
+}

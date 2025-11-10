@@ -1,0 +1,71 @@
+﻿@page "/clients/details/{ClientId:int}"
+@using DeliverySystemApp.Models
+@using DeliverySystemApp.Services
+@inject ClientService ClientService
+@inject NavigationManager Navigation
+
+<h3>Информация о клиенте</h3>
+
+@if (client == null)
+{
+    <p>Загрузка...</p>
+}
+else
+{
+    <div>
+        <p><b>Имя:</b> @client.FirstName</p>
+        <p><b>Фамилия:</b> @client.LastName</p>
+        <p><b>Телефон:</b> @client.Phone</p>
+        <p><b>Email:</b> @client.Email</p>
+    </div>
+
+    <h4>Заказы</h4>
+    @if (orders == null)
+    {
+        <p>Загрузка заказов...</p>
+    }
+    else if (!orders.Any())
+    {
+        <p>Нет заказов</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Дата</th>
+                    <th>Статус</th>
+                    <th>Сумма</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var order in orders)
+            {
+                <tr>
+                    <td>@order.OrderId</td>
+                    <td>@order.RegisteredAt</td>
+                    <td>@order.Status</td>
+                    <td>@order.TotalPrice</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+}
+
+<button class="btn btn-secondary mt-3" @onclick="GoBack">Назад</button>
+
+@code {
+    [Parameter] public int ClientId { get; set; }
+    private Client? client;
+    private List<Order>? orders;
+
+    protected override async Task OnInitializedAsync()
+    {
+        client = await ClientService.GetClientByIdAsync(ClientId);
+        orders = await ClientService.GetClientOrdersAsync(ClientId);
+    }
+
+    private void GoBack() => Navigation.NavigateTo("/clients");
+}

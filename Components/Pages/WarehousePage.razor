@@ -1,0 +1,182 @@
+﻿@page "/warehouse"
+@using DeliverySystemApp.Models
+@using DeliverySystemApp.Services
+@inject WarehouseService WarehouseService
+
+<h3 class="mb-3">Складской учёт</h3>
+
+@if (isLoading)
+{
+    <p><em>Загрузка данных...</em></p>
+}
+else if (warehouses == null || !warehouses.Any())
+{
+    <div class="alert alert-info">Склады не найдены.</div>
+}
+else
+{
+    @foreach (var warehouse in warehouses)
+    {
+        <div class="card mb-3">
+            <div class="card-header bg-light">
+                <strong>@warehouse.Name</strong>
+                <span class="text-muted">(@(warehouse.WarehouseProducts?.Sum(p => p.Quantity) ?? 0) ед.)</span>
+            </div>
+            <div class="card-body">
+
+                @if (warehouse.WarehouseProducts != null && warehouse.WarehouseProducts.Any())
+                {
+                    <table class="table table-sm align-middle">
+                        <thead>
+                            <tr>
+                                <th>Товар</th>
+                                <th>Категория</th>
+                                <th>Цена</th>
+                                <th>Количество</th>
+                                <th style="width:160px;">Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var wp in warehouse.WarehouseProducts)
+                            {
+                                <tr>
+                                    <td>@wp.Product?.Name</td>
+                                    <td>@wp.Product?.Category?.Name</td>
+                                    <td>@(wp.Product != null ? wp.Product.Price.ToString("C2") : "-")</td>
+                                    <td>
+                                        <input type="number" class="form-control form-control-sm text-center"
+                                               min="0" style="width:80px"
+                                               value="@wp.Quantity"
+                                               @onchange="(e) => OnQuantityChange(wp, e)" />
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm me-1" @onclick="() => SaveQuantity(wp)">💾</button>
+                                        <button class="btn btn-danger btn-sm" @onclick="() => RemoveProduct(wp)">🗑</button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <div class="text-muted">На складе пока нет товаров.</div>
+                }
+
+                <hr />
+                <h6>Добавить товар:</h6>
+                <div class="row g-2 align-items-center">
+                    <div class="col-md-5">
+                        <select class="form-select form-select-sm" @bind="selectedProductId">
+                            <option value="0">— Выберите товар —</option>
+                            @foreach (var p in GetAvailableProducts(warehouse))
+                            {
+                                <option value="@p.ProductId">@p.Name (@p.Price.ToString("C2"))</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="number" class="form-control form-control-sm" min="1"
+                               @bind="newQuantity" placeholder="Количество" />
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-success btn-sm"
+                                @onclick="() => AddProduct(warehouse.WarehouseId)"
+                                disabled="@(selectedProductId == 0 || newQuantity < 1)">
+                            ➕ Добавить
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}
+
+@code {
+    private List<Warehouse>? warehouses;
+    private List<Product> allProducts = new();
+    private bool isLoading = true;
+    private int selectedProductId = 0;
+    private int newQuantity = 1;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        isLoading = true;
+        try
+        {
+            warehouses = await WarehouseService.GetWarehousesAsync();
+            allProducts = await WarehouseService.GetAllProductsAsync() ?? new List<Product>();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Ошибка загрузки складов: {ex}");
+            warehouses = new List<Warehouse>();
+            allProducts = new List<Product>();
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private List<Product> GetAvailableProducts(Warehouse warehouse)
+    {
+        if (allProducts == null) return new List<Product>();
+        var used = (warehouse.WarehouseProducts ?? Enumerable.Empty<WarehouseProduct>()).Select(wp => wp.ProductId).ToHashSet();
+        return allProducts.Where(p => !used.Contains(p.ProductId)).ToList();
+    }
+
+    private void OnQuantityChange(WarehouseProduct wp, ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out var val))
+            wp.Quantity = val;
+    }
+
+    private async Task SaveQuantity(WarehouseProduct wp)
+    {
+        try
+        {
+            await WarehouseService.UpdateQuantityAsync(wp);
+            await LoadData();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Ошибка сохранения: {ex}");
+        }
+    }
+
+    private async Task RemoveProduct(WarehouseProduct wp)
+    {
+        try
+        {
+            await WarehouseService.RemoveProductAsync(wp);
+            await LoadData();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Ошибка удаления: {ex}");
+        }
+    }
+
+    private async Task AddProduct(int warehouseId)
+    {
+        if (selectedProductId == 0 || newQuantity < 1) return;
+        try
+        {
+            await WarehouseService.AddProductToWarehouseAsync(warehouseId, selectedProductId, newQuantity);
+            selectedProductId = 0;
+            newQuantity = 1;
+            await LoadData();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Ошибка добавления: {ex}");
+        }
+    }
+}

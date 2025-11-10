@@ -1,0 +1,633 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\PISdelivery\\DeliverySystemApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\services\\orderservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:services\\orderservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\services\\usersessionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:services\\usersessionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\components\\pages\\clients\\clientslist.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:components\\pages\\clients\\clientslist.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\components\\pages\\clients\\clientcreate.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:components\\pages\\clients\\clientcreate.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\components\\pages\\clients\\clientdetails.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:components\\pages\\clients\\clientdetails.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\components\\pages\\clients\\clientedit.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:components\\pages\\clients\\clientedit.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\components\\pages\\orders\\ordercreate.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:components\\pages\\orders\\ordercreate.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\components\\pages\\orders\\orders.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:components\\pages\\orders\\orders.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\components\\pages\\orders\\orderdetails.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:components\\pages\\orders\\orderdetails.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\components\\pages\\orders\\orderedit.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:components\\pages\\orders\\orderedit.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\services\\warehouseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:services\\warehouseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\components\\pages\\warehousepage.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:components\\pages\\warehousepage.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\models\\warehouselog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:models\\warehouselog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\components\\pages\\logs.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:components\\pages\\logs.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\models\\orderhistory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:models\\orderhistory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\services\\warehouselogservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:services\\warehouselogservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\mauiprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:mauiprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\services\\clientservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:services\\clientservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\services\\registrationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:services\\registrationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\services\\loginservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:services\\loginservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\components\\pages\\login.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:components\\pages\\login.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\components\\pages\\registration.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:components\\pages\\registration.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\components\\pages\\profile.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:components\\pages\\profile.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\models\\employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:models\\employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\models\\client.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:models\\client.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\components\\pages\\clientcontrol.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:components\\pages\\clientcontrol.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\mainpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:mainpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\platforms\\windows\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:platforms\\windows\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|d:\\pisdelivery\\deliverysystemapp\\deliverysystemapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{B6F0D747-19C3-4BA2-8F93-1582BF222CAC}|DeliverySystemApp.csproj|solutionrelative:deliverysystemapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\PISdelivery\\DeliverySystemApp\\obj\\Debug\\net9.0-windows10.0.19041.0\\win10-x64\\Platforms\\Windows\\App.g.i.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:obj\\Debug\\net9.0-windows10.0.19041.0\\win10-x64\\Platforms\\Windows\\App.g.i.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 17,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "OrderHistory.cs",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Models\\OrderHistory.cs",
+              "RelativeDocumentMoniker": "Models\\OrderHistory.cs",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Models\\OrderHistory.cs",
+              "RelativeToolTip": "Models\\OrderHistory.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-10T13:36:13.628Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Logs.razor",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Logs.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Logs.razor",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Logs.razor",
+              "RelativeToolTip": "Components\\Pages\\Logs.razor",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAABsAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-10T13:17:13.863Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "WarehouseLogService.cs",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Services\\WarehouseLogService.cs",
+              "RelativeDocumentMoniker": "Services\\WarehouseLogService.cs",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Services\\WarehouseLogService.cs",
+              "RelativeToolTip": "Services\\WarehouseLogService.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAgwBQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-10T13:10:23.795Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "WarehouseLog.cs",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Models\\WarehouseLog.cs",
+              "RelativeDocumentMoniker": "Models\\WarehouseLog.cs",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Models\\WarehouseLog.cs",
+              "RelativeToolTip": "Models\\WarehouseLog.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-10T13:05:18.314Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "WarehousePage.razor",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\WarehousePage.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\WarehousePage.razor",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\WarehousePage.razor",
+              "RelativeToolTip": "Components\\Pages\\WarehousePage.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAK4AAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-10T11:47:50.44Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "WarehouseService.cs",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Services\\WarehouseService.cs",
+              "RelativeDocumentMoniker": "Services\\WarehouseService.cs",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Services\\WarehouseService.cs",
+              "RelativeToolTip": "Services\\WarehouseService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGsAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-10T11:36:20.388Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "OrderEdit.razor",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Orders\\OrderEdit.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Orders\\OrderEdit.razor",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Orders\\OrderEdit.razor",
+              "RelativeToolTip": "Components\\Pages\\Orders\\OrderEdit.razor",
+              "ViewState": "AgIAAF8AAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-10T09:39:51.625Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "OrderDetails.razor",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Orders\\OrderDetails.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Orders\\OrderDetails.razor",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Orders\\OrderDetails.razor",
+              "RelativeToolTip": "Components\\Pages\\Orders\\OrderDetails.razor",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAAACQAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-10T09:21:16.864Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Orders.razor",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Orders\\Orders.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Orders\\Orders.razor",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Orders\\Orders.razor",
+              "RelativeToolTip": "Components\\Pages\\Orders\\Orders.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACoAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-10T09:17:34.04Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "OrderCreate.razor",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Orders\\OrderCreate.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Orders\\OrderCreate.razor",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Orders\\OrderCreate.razor",
+              "RelativeToolTip": "Components\\Pages\\Orders\\OrderCreate.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJsAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-10T08:16:56.913Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ClientEdit.razor",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Clients\\ClientEdit.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Clients\\ClientEdit.razor",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Clients\\ClientEdit.razor",
+              "RelativeToolTip": "Components\\Pages\\Clients\\ClientEdit.razor",
+              "ViewState": "AgIAADQAAAAAAAAAAAAAACsAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-10T08:09:13.478Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Order.cs",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Models\\Order.cs",
+              "RelativeDocumentMoniker": "Models\\Order.cs",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Models\\Order.cs",
+              "RelativeToolTip": "Models\\Order.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAAAABkAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-10T08:04:03.23Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ClientDetails.razor",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Clients\\ClientDetails.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Clients\\ClientDetails.razor",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Clients\\ClientDetails.razor",
+              "RelativeToolTip": "Components\\Pages\\Clients\\ClientDetails.razor",
+              "ViewState": "AgIAAAsAAAAAAAAAAADwvzsAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-10T07:59:37.872Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ClientCreate.razor",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Clients\\ClientCreate.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Clients\\ClientCreate.razor",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Clients\\ClientCreate.razor",
+              "RelativeToolTip": "Components\\Pages\\Clients\\ClientCreate.razor",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-10T07:58:54.941Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ClientsList.razor",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Clients\\ClientsList.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Clients\\ClientsList.razor",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Clients\\ClientsList.razor",
+              "RelativeToolTip": "Components\\Pages\\Clients\\ClientsList.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-10T07:57:20.316Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Profile.razor",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Profile.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Profile.razor",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Profile.razor",
+              "RelativeToolTip": "Components\\Pages\\Profile.razor",
+              "ViewState": "AgIAAGAAAAAAAAAAAAAAAD4AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-10T07:38:57.42Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "UserSessionService.cs",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Services\\UserSessionService.cs",
+              "RelativeDocumentMoniker": "Services\\UserSessionService.cs",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Services\\UserSessionService.cs",
+              "RelativeToolTip": "Services\\UserSessionService.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAAABAAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-10T07:37:31.752Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "OrderService.cs",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Services\\OrderService.cs",
+              "RelativeDocumentMoniker": "Services\\OrderService.cs",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Services\\OrderService.cs",
+              "RelativeToolTip": "Services\\OrderService.cs",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAAAGgAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-08T06:52:49.258Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "ClientControl.razor",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\ClientControl.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\ClientControl.razor",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\ClientControl.razor",
+              "RelativeToolTip": "Components\\Pages\\ClientControl.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-06T12:27:27.297Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Registration.razor",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Registration.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Registration.razor",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Registration.razor",
+              "RelativeToolTip": "Components\\Pages\\Registration.razor",
+              "ViewState": "AgIAADAAAAAAAAAAAAAAAEgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:52:47.276Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Login.razor",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Login.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Login.razor",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Login.razor",
+              "RelativeToolTip": "Components\\Pages\\Login.razor",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAAACUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-06T11:22:07.119Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "App.xaml",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\App.xaml",
+              "RelativeDocumentMoniker": "App.xaml",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\App.xaml",
+              "RelativeToolTip": "App.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-05T12:55:57.288Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "MainPage.xaml.cs",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\MainPage.xaml.cs",
+              "RelativeDocumentMoniker": "MainPage.xaml.cs",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\MainPage.xaml.cs",
+              "RelativeToolTip": "MainPage.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T12:55:50.267Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "App.xaml.cs",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\App.xaml.cs",
+              "RelativeDocumentMoniker": "App.xaml.cs",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\App.xaml.cs",
+              "RelativeToolTip": "App.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T12:55:47.277Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Employee.cs",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Models\\Employee.cs",
+              "RelativeDocumentMoniker": "Models\\Employee.cs",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Models\\Employee.cs",
+              "RelativeToolTip": "Models\\Employee.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAIwCcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:34:08.93Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Client.cs",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Models\\Client.cs",
+              "RelativeDocumentMoniker": "Models\\Client.cs",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Models\\Client.cs",
+              "RelativeToolTip": "Models\\Client.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAzwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:29:23.628Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "RegistrationService.cs",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Services\\RegistrationService.cs",
+              "RelativeDocumentMoniker": "Services\\RegistrationService.cs",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Services\\RegistrationService.cs",
+              "RelativeToolTip": "Services\\RegistrationService.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAmwEIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:26:55.322Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "ClientService.cs",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Services\\ClientService.cs",
+              "RelativeDocumentMoniker": "Services\\ClientService.cs",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Services\\ClientService.cs",
+              "RelativeToolTip": "Services\\ClientService.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAUwDwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-31T12:55:26.834Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "LoginService.cs",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Services\\LoginService.cs",
+              "RelativeDocumentMoniker": "Services\\LoginService.cs",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Services\\LoginService.cs",
+              "RelativeToolTip": "Services\\LoginService.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAqwCMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:26:39.669Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "NavMenu.razor",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Layout\\NavMenu.razor",
+              "RelativeDocumentMoniker": "Components\\Layout\\NavMenu.razor",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Layout\\NavMenu.razor",
+              "RelativeToolTip": "Components\\Layout\\NavMenu.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADAAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:18:21.615Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "MainLayout.razor",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Layout\\MainLayout.razor",
+              "RelativeDocumentMoniker": "Components\\Layout\\MainLayout.razor",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Layout\\MainLayout.razor",
+              "RelativeToolTip": "Components\\Layout\\MainLayout.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:18:17.798Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "DeliverySystemApp.csproj",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\DeliverySystemApp.csproj",
+              "RelativeDocumentMoniker": "DeliverySystemApp.csproj",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\DeliverySystemApp.csproj",
+              "RelativeToolTip": "DeliverySystemApp.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-10-31T11:57:29.204Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "App.xaml.cs",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Platforms\\Windows\\App.xaml.cs",
+              "RelativeDocumentMoniker": "Platforms\\Windows\\App.xaml.cs",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Platforms\\Windows\\App.xaml.cs",
+              "RelativeToolTip": "Platforms\\Windows\\App.xaml.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAgwBQAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-31T11:27:53.639Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "App.g.i.cs",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\obj\\Debug\\net9.0-windows10.0.19041.0\\win10-x64\\Platforms\\Windows\\App.g.i.cs",
+              "RelativeDocumentMoniker": "obj\\Debug\\net9.0-windows10.0.19041.0\\win10-x64\\Platforms\\Windows\\App.g.i.cs",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\obj\\Debug\\net9.0-windows10.0.19041.0\\win10-x64\\Platforms\\Windows\\App.g.i.cs",
+              "RelativeToolTip": "obj\\Debug\\net9.0-windows10.0.19041.0\\win10-x64\\Platforms\\Windows\\App.g.i.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-31T11:33:56.902Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "MauiProgram.cs",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\MauiProgram.cs",
+              "RelativeDocumentMoniker": "MauiProgram.cs",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\MauiProgram.cs",
+              "RelativeToolTip": "MauiProgram.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwBcAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-31T11:31:41.571Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\AppDbContext.cs",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Data\\AppDbContext.cs",
+              "RelativeToolTip": "Data\\AppDbContext.cs",
+              "ViewState": "AgIAAHYAAAAAAAAAAAAAAIIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-31T11:28:54.651Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Home.razor",
+              "DocumentMoniker": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Home.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Home.razor",
+              "ToolTip": "D:\\PISdelivery\\DeliverySystemApp\\Components\\Pages\\Home.razor",
+              "RelativeToolTip": "Components\\Pages\\Home.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-31T11:26:12.229Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

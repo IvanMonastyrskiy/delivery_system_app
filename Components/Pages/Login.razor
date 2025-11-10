@@ -1,0 +1,37 @@
+﻿@page "/login"
+@using DeliverySystemApp.Services
+@inject LoginService LoginService
+@inject NavigationManager Navigation
+
+<div class="registrData">
+    <label class="labelInput" for="phone">Номер телефона</label>
+    <input @bind="phone" type="text" id="phone" />
+
+    <label class="labelInput" for="password">Пароль</label>
+    <input @bind="password" type="password" id="password" />
+
+    <button @onclick="ValidateData" class="loginBtn">Войти</button>
+    <p style="color:red">@error</p>
+
+    <a href="/registration">Нету аккаунта? Зарегистрироваться</a>
+</div>
+
+@code {
+    private string error = string.Empty;
+    private string phone = string.Empty;
+    private string password = string.Empty;
+
+    private async Task ValidateData()
+    {
+        bool success = await LoginService.AuthenticateUserAsync(phone, password);
+
+        if (success)
+        {
+            Navigation.NavigateTo("/", forceLoad: true);
+        }
+        else
+        {
+            error = "Неверный номер телефона или пароль";
+        }
+    }
+}

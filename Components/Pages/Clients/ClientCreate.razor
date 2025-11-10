@@ -1,0 +1,36 @@
+﻿@page "/clients/create"
+@using DeliverySystemApp.Models
+@using DeliverySystemApp.Services
+@inject ClientService ClientService
+@inject NavigationManager Navigation
+
+<h3>Добавить клиента</h3>
+
+<div class="form-group">
+    <label>Имя</label>
+    <input class="form-control" @bind="client.FirstName" />
+
+    <label>Имя</label>
+    <input class="form-control" @bind="client.LastName" />
+
+    <label>Телефон</label>
+    <input class="form-control" @bind="client.Phone" />
+
+    <label>Email</label>
+    <input class="form-control" @bind="client.Email" />
+
+    <button class="btn btn-success mt-3" @onclick="Save">Сохранить</button>
+    <button class="btn btn-secondary mt-3" @onclick="Cancel">Отмена</button>
+</div>
+
+@code {
+    private Client client = new();
+
+    private async Task Save()
+    {
+        await ClientService.AddClientAsync(client);
+        Navigation.NavigateTo("/clients");
+    }
+
+    private void Cancel() => Navigation.NavigateTo("/clients");
+}

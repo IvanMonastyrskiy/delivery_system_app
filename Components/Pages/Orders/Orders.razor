@@ -1,0 +1,97 @@
+﻿@page "/orders"
+@using DeliverySystemApp.Models
+@using DeliverySystemApp.Services
+@using Microsoft.JSInterop
+@inject OrderService OrderService
+@inject NavigationManager Navigation
+@inject IJSRuntime JsRuntime
+
+<h3>Заказы</h3>
+
+@if (orders == null)
+{
+    <p>Загрузка...</p>
+}
+else if (!orders.Any())
+{
+    <p>Нет заказов.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Клиент</th>
+                <th>Статус</th>
+                <th>Дата</th>
+                <th>Сумма</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in orders)
+            {
+                <tr>
+                    <td>#@order.OrderId</td>
+                    <td>@order.Client.FirstName @order.Client.LastName</td>
+                    <td>
+                        <span class="badge bg-@(GetStatusBadge(order.Status))">
+                            @order.Status
+                        </span>
+                    </td>
+                    <td>@order.RegisteredAt.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@order.TotalPrice?.ToString("F2") ₽</td>
+                    <td>
+                        <button class="btn btn-sm btn-primary me-1" @onclick="() => ViewOrder(order.OrderId)">
+                            Просмотр
+                        </button>
+                        <button class="btn btn-sm btn-warning me-1" @onclick="() => EditOrder(order.OrderId)">
+                            Редактировать
+                        </button>
+                        <button class="btn btn-sm btn-danger" @onclick="() => DeleteOrder(order.OrderId)">
+                            Удалить
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<button class="btn btn-success" @onclick="CreateNewOrder">+ Новый заказ</button>
+
+@code {
+    private List<Order>? orders;
+
+    protected override async Task OnInitializedAsync()
+    {
+        orders = await OrderService.GetOrdersAsync();
+    }
+
+    private void CreateNewOrder() => Navigation.NavigateTo("/orders/create");
+    private void ViewOrder(int id) => Navigation.NavigateTo($"/orders/{id}");
+    private void EditOrder(int id) => Navigation.NavigateTo($"/orders/edit/{id}");
+
+    private async Task DeleteOrderAsync(int id)
+    {
+        if (await JsRuntime.InvokeAsync<bool>("confirm", "Удалить заказ?"))
+        {
+            await OrderService.DeleteOrderAsync(id);
+            orders = await OrderService.GetOrdersAsync();
+        }
+    }
+
+    private void DeleteOrder(int id) => DeleteOrderAsync(id).ConfigureAwait(false);
+
+    private string GetStatusBadge(string status) => status switch
+    {
+        "Оформлен" => "info",
+        "В обработке" => "secondary",
+        "Собран" => "primary",
+        "В доставке" => "warning",
+        "Доставлен" => "success",
+        "Отменён" => "danger",
+        _ => "dark"
+    };
+}

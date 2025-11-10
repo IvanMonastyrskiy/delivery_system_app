@@ -1,0 +1,133 @@
+﻿@using DeliverySystemApp.Services
+@inject UserSessionService Session
+@inject NavigationManager Navigation
+@implements IDisposable
+
+<div class="top-row ps-3 navbar navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="">DeliverySystemApp</a>
+    </div>
+</div>
+
+<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+    <nav class="flex-column">
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="/" Match="NavLinkMatch.All">
+                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Главная
+            </NavLink>
+        </div>
+
+        @if (Session.IsLoggedIn)
+        {
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="/clients" @onclick="GoToClients">
+                    <span class="bi bi-people-fill" aria-hidden="true"></span> Клиенты
+                </NavLink>
+            </div>
+
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="/orders/create" @onclick="GoToCreateOrder">
+                    <span class="bi bi-bag-plus" aria-hidden="true"></span> Новый заказ
+                </NavLink>
+            </div>
+
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="/orders" @onclick="GoToOrders">
+                    <span class="bi bi-list-check" aria-hidden="true"></span> Заказы
+                </NavLink>
+            </div>
+
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="/warehouse" @onclick="GoToWarehouses">
+                    <span class="bi bi-list-check" aria-hidden="true"></span> Складской учет
+                </NavLink>
+            </div>
+
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="/logs" @onclick="GoToWarehousesLogs">
+                    <span class="bi bi-list-check" aria-hidden="true"></span> Логи
+                </NavLink>
+            </div>
+
+            <hr />
+
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="/profile">
+                    <span class="bi bi-person-circle" aria-hidden="true"></span>
+                    Профиль (@Session.CurrentUser!.FirstName)
+                </NavLink>
+            </div>
+
+            <div class="nav-item px-3">
+                <button class="btn btn-link nav-link text-danger p-0" @onclick="Logout">
+                    <span class="bi bi-box-arrow-right" aria-hidden="true"></span> Выйти
+                </button>
+            </div>
+        }
+        @* ----- ПУБЛИЧНЫЕ ССЫЛКИ (для НЕавторизованных) ----- *@
+        else
+        {
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="/registration">
+                    <span class="bi bi-person-plus-fill" aria-hidden="true"></span> Регистрация
+                </NavLink>
+            </div>
+
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="/login">
+                    <span class="bi bi-box-arrow-in-right" aria-hidden="true"></span> Войти
+                </NavLink>
+            </div>
+        }
+
+    </nav>
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        Session.OnChange += StateHasChanged;
+    }
+    private void GoToClients() => NavigateIfAuthorized("/clients");
+    private void GoToCreateOrder() => NavigateIfAuthorized("/orders/create");
+    private void GoToOrders() => NavigateIfAuthorized("/orders");
+    private void GoToWarehouses() => NavigateIfAuthorized("/warehouse");
+    private void GoToWarehousesLogs() => NavigateIfAuthorized("/logs");
+
+
+    private void NavigateIfAuthorized(string url)
+    {
+        if (Session.IsLoggedIn)
+        {
+            Navigation.NavigateTo(url);
+        }
+        else
+        {
+            Navigation.NavigateTo("/login");
+        }
+    }
+    private void CheckAccess(string url)
+    {
+        if (!Session.IsLoggedIn)
+        {
+            Navigation.NavigateTo("/login");
+        }
+        else
+        {
+            Navigation.NavigateTo(url);
+        }
+    }
+
+    private void Logout()
+    {
+        Session.Logout();
+        Navigation.NavigateTo("/login");
+    }
+
+    public void Dispose()
+    {
+        Session.OnChange -= StateHasChanged;
+    }
+}

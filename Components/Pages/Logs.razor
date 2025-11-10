@@ -1,0 +1,132 @@
+﻿@page "/logs"
+@using DeliverySystemApp.Models
+@using DeliverySystemApp.Services
+@inject WarehouseLogService LogService
+@inject WarehouseService WarehouseService
+<h3 class="mb-4">История изменений на складах</h3>
+<div class="row mb-3">
+    <div class="col-md-3">
+        <label class="form-label">Склад</label>
+        <select class="form-select form-select-sm" @bind="filterWarehouseId">
+            <option value="">— Все склады —</option>
+            @if (warehouses != null)
+            {
+                @foreach (var w in warehouses)
+                {
+                    <option value="@w.WarehouseId">@w.Name</option>
+                }
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Действие</label>
+        <select class="form-select form-select-sm" @bind="filterAction">
+            <option value="">— Все действия —</option>
+            <option value="Added">Добавлено</option>
+            <option value="Updated">Изменено</option>
+            <option value="Removed">Удалено</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">С даты</label>
+        <input type="date" class="form-control form-control-sm" @bind="fromDate" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">По дату</label>
+        <input type="date" class="form-control form-control-sm" @bind="toDate" />
+    </div>
+</div>
+
+<button class="btn btn-primary btn-sm mb-3" @onclick="LoadLogs">
+    🔍 Применить фильтры
+</button>
+
+@if (isLoading)
+{
+    <p><em>Загрузка логов...</em></p>
+}
+else if (logs == null || !logs.Any())
+{
+    <div class="alert alert-info">Записи не найдены.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-sm">
+            <thead class="table-light">
+                <tr>
+                    <th>Время</th>
+                    <th>Склад</th>
+                    <th>Товар</th>
+                    <th>Действие</th>
+                    <th>Было → Стало</th>
+                    <th>Пользователь</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var log in logs)
+                {
+                    <tr>
+                        <td>@log.Timestamp.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                        <td><strong>@log.WarehouseName</strong></td>
+                        <td>@log.ProductName</td>
+                        <td>
+                            <span class="badge @(log.Action == "Added" ? "bg-success" :
+                                                                                  log.Action == "Updated" ? "bg-warning" : "bg-danger")">
+                                @(log.Action == "Added" ? "➕ Добавлено" :
+                                                        log.Action == "Updated" ? "✏ Изменено" : "🗑 Удалено")
+                    </span>
+                </td>
+                <td>
+                    @if (log.OldQuantity.HasValue || log.NewQuantity.HasValue)
+                            {
+                                <code>@(log.OldQuantity ?? 0) → @(log.NewQuantity ?? 0)</code>
+                            }
+                            else
+                            {
+                                <span class="text-muted">—</span>
+                            }
+                        </td>
+                        <td>@(string.IsNullOrEmpty(log.UserName) ? "Система" : log.UserName)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+@code {
+    private List<WarehouseLog>? logs;
+    private List<Warehouse>? warehouses;
+    private bool isLoading = true;
+    private int? filterWarehouseId;
+    private string filterAction = "";
+    private DateTime? fromDate;
+    private DateTime? toDate = DateTime.Today;
+    protected override async Task OnInitializedAsync()
+    {
+        warehouses = await WarehouseService.GetWarehousesAsync();
+        await LoadLogs();
+    }
+    private async Task LoadLogs()
+    {
+        isLoading = true;
+        try
+        {
+            logs = await LogService.GetLogsAsync(
+                from: fromDate,
+                to: toDate?.AddDays(1).AddSeconds(-1),
+                warehouseId: filterWarehouseId,
+                action: filterAction
+            );
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"[Logs] Ошибка: {ex}");
+            logs = new List<WarehouseLog>();
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+}

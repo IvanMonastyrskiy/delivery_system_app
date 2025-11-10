@@ -1,0 +1,117 @@
+﻿@page "/profile"
+@using DeliverySystemApp.Services
+@using DeliverySystemApp.Data
+@using DeliverySystemApp.Models
+@inject UserSessionService Session
+@inject AppDbContext DbContext
+@inject NavigationManager Navigation
+
+<style>
+    .profile-container {
+        display: grid;
+        max-width: 400px;
+        margin: auto;
+        gap: 10px;
+    }
+
+    label {
+        font-weight: bold;
+    }
+
+    input {
+        padding: 6px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        margin-top: 10px;
+    }
+</style>
+
+
+<h3>Профиль пользователя</h3>
+
+@if (!Session.IsLoggedIn)
+{
+    <p>Вы не авторизованы. <a href="login">Войти</a></p>
+}
+else
+{
+    <div class="profile-container">
+        <label>Имя:</label>
+        <input @bind="editableUser.FirstName" />
+
+        <label>Фамилия:</label>
+        <input @bind="editableUser.LastName" />
+
+        <label>Телефон:</label>
+        <input @bind="editableUser.Phone" />
+
+        <label>Пароль (оставьте пустым, если не меняете):</label>
+        <input type="password" @bind="newPassword" />
+
+        <button @onclick="SaveChanges">Сохранить изменения</button>
+        <button @onclick="Logout">Выйти</button>
+
+        <p style="color:green">@successMessage</p>
+        <p style="color:red">@errorMessage</p>
+    </div>
+}
+
+@code {
+    private Employee editableUser = new();
+    private string newPassword = string.Empty;
+    private string errorMessage = string.Empty;
+    private string successMessage = string.Empty;
+
+    protected override void OnInitialized()
+    {
+        if (Session.IsLoggedIn)
+            editableUser = new Employee
+            {
+                EmployeeId = Session.CurrentUser!.EmployeeId,
+                FirstName = Session.CurrentUser.FirstName,
+                LastName = Session.CurrentUser.LastName,
+                Phone = Session.CurrentUser.Phone,
+                PositionId = Session.CurrentUser.PositionId,
+                Password = Session.CurrentUser.Password
+            };
+    }
+
+    private async Task SaveChanges()
+    {
+        try
+        {
+            var user = await DbContext.Employees.FindAsync(editableUser.EmployeeId);
+            if (user == null)
+            {
+                errorMessage = "Пользователь не найден.";
+                return;
+            }
+
+            user.FirstName = editableUser.FirstName;
+            user.LastName = editableUser.LastName;
+            user.Phone = editableUser.Phone;
+
+            if (!string.IsNullOrWhiteSpace(newPassword))
+                user.Password = BCrypt.Net.BCrypt.HashPassword(newPassword);
+
+            await DbContext.SaveChangesAsync();
+
+            Session.SetUser(user);
+            successMessage = "Данные успешно обновлены!";
+            errorMessage = string.Empty;
+        }
+        catch (Exception ex)
+        {
+            errorMessage = "Ошибка при сохранении: " + ex.Message;
+        }
+    }
+
+    private void Logout()
+    {
+        Session.Logout();
+        Navigation.NavigateTo("/login", true);
+    }
+}

@@ -1,0 +1,96 @@
+﻿@page "/orders/edit/{OrderId:int}"
+@using DeliverySystemApp.Models
+@using DeliverySystemApp.Services
+@inject OrderService OrderService
+@inject NavigationManager Navigation
+
+<h3>Редактирование заказа #@OrderId</h3>
+
+@if (order == null)
+{
+    <p>Загрузка...</p>
+}
+else
+{
+    <EditForm Model="order" OnValidSubmit="SaveOrder">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="mb-3">
+                    <label>Статус</label>
+                    <InputSelect @bind-Value="order.Status" class="form-control">
+                        <option value="Оформлен">Оформлен</option>
+                        <option value="В обработке">В обработке</option>
+                        <option value="Собран">Собран</option>
+                        <option value="В доставке">В доставке</option>
+                        <option value="Доставлен">Доставлен</option>
+                        <option value="Отменён">Отменён</option>
+                    </InputSelect>
+                </div>
+
+                <button type="submit" class="btn btn-primary me-2">Сохранить</button>
+                <button type="button" class="btn btn-secondary" @onclick="CancelEdit">Отмена</button>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Информация</h5>
+                        <p><strong>Клиент:</strong> @order.Client.FirstName @order.Client.LastName</p>
+                        <p><strong>Дата:</strong> @order.RegisteredAt.ToString("dd.MM.yyyy HH:mm")</p>
+                        <p><strong>Сумма:</strong> @order.TotalPrice?.ToString("F2") ₽</p>
+                        <p><strong>Сборщик:</strong> @(order.Picker?.FirstName ?? "—")</p>
+                        <p><strong>Курьер:</strong> @(order.Courier?.FirstName ?? "—")</p>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <div class="card-body">
+                        <h5>Товары</h5>
+                        @if (order.OrderProducts?.Any() == true)
+                        {
+                            <ul class="list-group">
+                                @foreach (var op in order.OrderProducts)
+                                {
+                                    <li class="list-group-item d-flex justify-content-between">
+                                        <span>@op.Product.Name × @op.Quantity</span>
+                                        <span>@(op.Product.Price* op.Quantity) ₽</span>
+                                    </li>
+                                }
+                            </ul>
+                            <div class="mt-2 text-end"><strong>Итого: @order.TotalPrice?.ToString("F2") ₽</strong></div>
+                        }
+                        else
+                        {
+                            <p>Нет товаров.</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </EditForm>
+}
+
+@code {
+    [Parameter] public int OrderId { get; set; }
+    private Order? order;
+
+    protected override async Task OnInitializedAsync()
+    {
+        order = await OrderService.GetOrderByIdAsync(OrderId);
+        if (order == null)
+        {
+            Navigation.NavigateTo("/orders");
+        }
+    }
+
+    private async Task SaveOrder()
+    {
+        if (order != null)
+        {
+            await OrderService.UpdateOrderAsync(order);
+            Navigation.NavigateTo($"/orders/{OrderId}");
+        }
+    }
+
+    private void CancelEdit() => Navigation.NavigateTo($"/orders/{OrderId}");
+}
