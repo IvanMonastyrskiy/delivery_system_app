@@ -550,10 +550,8 @@ D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\
 D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\scopedcss\Components\Layout\NavMenu.razor.rz.scp.css
 D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\scopedcss\bundle\DeliverySystemApp.styles.css
 D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\scopedcss\projectbundle\DeliverySystemApp.bundle.scp.css
-D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\durjm9d3lg-e5tk7yf482.gz
 D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\j0e7ad61jj-6gzpyzhau4.gz
 D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\gvnk421ank-8inm30yfxf.gz
-D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\4ogugxy69f-8fyksaxsxv.gz
 D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\jdlkgd7ewv-i7xuzx3cx7.gz
 D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\6jpxzywb1u-i7xuzx3cx7.gz
 D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\staticwebassets.build.json
@@ -567,10 +565,8 @@ D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\
 D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\staticwebassets\msbuild.buildTransitive.DeliverySystemApp.props
 D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\staticwebassets.pack.json
 D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\staticwebassets.upToDateCheck.txt
-D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\durjm9d3lg-e5tk7yf482.br
 D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\j0e7ad61jj-6gzpyzhau4.br
 D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\gvnk421ank-8inm30yfxf.br
-D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\4ogugxy69f-8fyksaxsxv.br
 D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\jdlkgd7ewv-i7xuzx3cx7.br
 D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\6jpxzywb1u-i7xuzx3cx7.br
 D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\staticwebassets.publish.json
@@ -672,3 +668,8 @@ D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\
 D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\qualifiers.txt
 D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\qualifiers.txt.intermediate
 D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\MultipleQualifiersPerDimensionFound.txt
+D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\DeliverySystemApp.sourcelink.json
+D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\4ogugxy69f-8fyksaxsxv.gz
+D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\4ogugxy69f-8fyksaxsxv.br
+D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\durjm9d3lg-f7divl0d0q.gz
+D:\PISdelivery\DeliverySystemApp\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\durjm9d3lg-f7divl0d0q.br

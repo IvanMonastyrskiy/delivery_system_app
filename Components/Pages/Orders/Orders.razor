@@ -5,10 +5,15 @@
 @inject OrderService OrderService
 @inject NavigationManager Navigation
 @inject IJSRuntime JsRuntime
+@inject UserSessionService Session
 
 <h3>Заказы</h3>
 
-@if (orders == null)
+@if (!Session.IsLoggedIn)
+{
+    <div class="alert alert-danger">Вы не авторизованы. Пожалуйста, войдите в систему.</div>
+}
+else if (orders == null)
 {
     <p>Загрузка...</p>
 }
@@ -43,15 +48,9 @@ else
                     <td>@order.RegisteredAt.ToString("dd.MM.yyyy HH:mm")</td>
                     <td>@order.TotalPrice?.ToString("F2") ₽</td>
                     <td>
-                        <button class="btn btn-sm btn-primary me-1" @onclick="() => ViewOrder(order.OrderId)">
-                            Просмотр
-                        </button>
-                        <button class="btn btn-sm btn-warning me-1" @onclick="() => EditOrder(order.OrderId)">
-                            Редактировать
-                        </button>
-                        <button class="btn btn-sm btn-danger" @onclick="() => DeleteOrder(order.OrderId)">
-                            Удалить
-                        </button>
+                        <button class="btn btn-sm btn-primary me-1" @onclick="() => ViewOrder(order.OrderId)">Просмотр</button>
+                        <button class="btn btn-sm btn-warning me-1" @onclick="() => EditOrder(order.OrderId)">Редактировать</button>
+                        <button class="btn btn-sm btn-danger" @onclick="() => DeleteOrder(order.OrderId)">Удалить</button>
                     </td>
                 </tr>
             }
@@ -59,14 +58,38 @@ else
     </table>
 }
 
-<button class="btn btn-success" @onclick="CreateNewOrder">+ Новый заказ</button>
+@if (Session.HasRole("Оператор по заказам", "Администратор"))
+{
+    <button class="btn btn-success" @onclick="CreateNewOrder">+ Новый заказ</button>
+}
 
 @code {
     private List<Order>? orders;
 
     protected override async Task OnInitializedAsync()
     {
-        orders = await OrderService.GetOrdersAsync();
+        var allOrders = await OrderService.GetOrdersAsync();
+
+        if (!Session.IsLoggedIn)
+        {
+            orders = new List<Order>();
+            return;
+        }
+
+        // Разграничение заказов по роли
+        if (Session.HasRole("Курьер"))
+        {
+            orders = allOrders.Where(o => o.CourierId == Session.CurrentUser!.EmployeeId).ToList();
+        }
+        else if (Session.HasRole("Сборщик"))
+        {
+            orders = allOrders.Where(o => o.PickerId == Session.CurrentUser!.EmployeeId).ToList();
+        }
+        else
+        {
+            // Админ, менеджеры и операторы видят все заказы
+            orders = allOrders;
+        }
     }
 
     private void CreateNewOrder() => Navigation.NavigateTo("/orders/create");
@@ -78,11 +101,28 @@ else
         if (await JsRuntime.InvokeAsync<bool>("confirm", "Удалить заказ?"))
         {
             await OrderService.DeleteOrderAsync(id);
-            orders = await OrderService.GetOrdersAsync();
+            await RefreshOrders();
         }
     }
 
     private void DeleteOrder(int id) => DeleteOrderAsync(id).ConfigureAwait(false);
+
+    private async Task RefreshOrders()
+    {
+        var allOrders = await OrderService.GetOrdersAsync();
+        if (Session.HasRole("Курьер"))
+        {
+            orders = allOrders.Where(o => o.CourierId == Session.CurrentUser!.EmployeeId).ToList();
+        }
+        else if (Session.HasRole("Сборщик"))
+        {
+            orders = allOrders.Where(o => o.PickerId == Session.CurrentUser!.EmployeeId).ToList();
+        }
+        else
+        {
+            orders = allOrders;
+        }
+    }
 
     private string GetStatusBadge(string status) => status switch
     {

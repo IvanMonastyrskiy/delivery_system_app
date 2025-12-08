@@ -25,8 +25,102 @@ else
         <label>Email</label>
         <input class="form-control" @bind="client.Email" />
 
+        @if (client.Addresses.Any())
+        {
+            <h5 class="mt-3">Адрес</h5>
+            <label>Город</label>
+            <input class="form-control" @bind="client.Addresses.First().City" />
+
+            <label>Улица</label>
+            <input class="form-control" @bind="client.Addresses.First().Street" />
+
+            <label>Дом</label>
+            <input class="form-control" @bind="client.Addresses.First().House" />
+
+            <label>Квартира</label>
+            <input class="form-control" @bind="client.Addresses.First().Apartment" />
+
+            <label>Комментарий</label>
+            <input class="form-control" @bind="client.Addresses.First().Comment" />
+        }
+
         <button class="btn btn-success mt-3" @onclick="SaveChanges">Сохранить</button>
+        <details class="mt-1">
+            <summary>Что делает эта кнопка?</summary>
+            <p>Обновляет данные клиента и его адреса в базе.</p>
+            <p><strong>SQL (пример EF Core):</strong></p>
+            <pre>
+    UPDATE client
+    SET first_name = '@client.FirstName',
+        last_name = '@client.LastName',
+        phone = '@client.Phone',
+        email = '@client.Email'
+    WHERE client_id = @client.ClientId;
+
+    UPDATE address
+    SET city = '@client.Addresses.First().City',
+        street = '@client.Addresses.First().Street',
+        house = '@client.Addresses.First().House',
+        apartment = '@client.Addresses.First().Apartment',
+        comment = '@client.Addresses.First().Comment'
+    WHERE client_id = @client.ClientId;
+                </pre>
+            <p><strong>Таблицы с текущими данными формы:</strong></p>
+
+            <p><em>Таблица <strong>client</strong>:</em></p>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>client_id</th>
+                        <th>first_name</th>
+                        <th>last_name</th>
+                        <th>phone</th>
+                        <th>email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>@client.ClientId</td>
+                        <td>@client.FirstName</td>
+                        <td>@client.LastName</td>
+                        <td>@client.Phone</td>
+                        <td>@client.Email</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p><em>Таблица <strong>address</strong>:</em></p>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>address_id</th>
+                        <th>client_id</th>
+                        <th>city</th>
+                        <th>street</th>
+                        <th>house</th>
+                        <th>apartment</th>
+                        <th>comment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>@client.Addresses.First().AddressId</td>
+                        <td>@client.ClientId</td>
+                        <td>@client.Addresses.First().City</td>
+                        <td>@client.Addresses.First().Street</td>
+                        <td>@client.Addresses.First().House</td>
+                        <td>@client.Addresses.First().Apartment</td>
+                        <td>@client.Addresses.First().Comment</td>
+                    </tr>
+                </tbody>
+            </table>
+        </details>
+
         <button class="btn btn-secondary mt-3" @onclick="Cancel">Отмена</button>
+        <details class="mt-1">
+            <summary>Что делает эта кнопка?</summary>
+            <p>Возвращает на страницу списка клиентов без сохранения изменений.</p>
+        </details>
     </div>
 }
 

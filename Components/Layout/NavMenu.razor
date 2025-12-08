@@ -2,6 +2,7 @@
 @inject UserSessionService Session
 @inject NavigationManager Navigation
 @implements IDisposable
+@inject IJSRuntime JS
 
 <div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
@@ -14,59 +15,134 @@
     <nav class="flex-column">
 
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="/" Match="NavLinkMatch.All">
+            <a class="nav-link" @onclick="GoToHome">
                 <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Главная
-            </NavLink>
+            </a>
         </div>
 
         @if (Session.IsLoggedIn)
         {
-            <div class="nav-item px-3">
-                <NavLink class="nav-link" href="/clients" @onclick="GoToClients">
-                    <span class="bi bi-people-fill" aria-hidden="true"></span> Клиенты
-                </NavLink>
-            </div>
+            @if (Session.CurrentRole == "Неопределено")
+            {
+                <div class="alert alert-warning m-3">
+                    Ваша роль пока не назначена. Обратитесь к администратору.
+                </div>
+            }
+            else
+            {
+                @* --- Вычисляем права (администратор имеет все) --- *@
+                
+                    var isAdmin = Session.HasRole("Администратор");
+                    var canManageEmployees = isAdmin || Session.HasRole("Менеджер по сотрудникам");
+                    var canAccessClients = isAdmin || Session.HasRole("Менеджер по сотрудникам") || Session.HasRole("Старший менеджер");
+                    var canCreateOrders = isAdmin || Session.HasRole("Оператор по заказам");
+                    var canViewOrders = isAdmin || Session.HasRole("Оператор по заказам") || Session.HasRole("Курьер") || Session.HasRole("Сборщик");
+                    var canWarehouse = isAdmin || Session.HasRole("Оператор по заказам") || Session.HasRole("Старший менеджер") || Session.HasRole("Сборщик");
+                    var canViewLogs = isAdmin || Session.HasRole("Старший менеджер");
+                
 
-            <div class="nav-item px-3">
-                <NavLink class="nav-link" href="/orders/create" @onclick="GoToCreateOrder">
-                    <span class="bi bi-bag-plus" aria-hidden="true"></span> Новый заказ
-                </NavLink>
-            </div>
+                @* --- Сотрудники (админ и менеджер по сотрудникам) --- *@
+                @if (canManageEmployees)
+                {
+                    <div class="nav-item px-3">
+                        <NavLink class="nav-link" href="/employees">
+                            <span class="bi bi-people-gear" aria-hidden="true"></span> Сотрудники
+                        </NavLink>
+                    </div>
+                }
 
-            <div class="nav-item px-3">
-                <NavLink class="nav-link" href="/orders" @onclick="GoToOrders">
-                    <span class="bi bi-list-check" aria-hidden="true"></span> Заказы
-                </NavLink>
-            </div>
+                @* --- Клиенты (админ, менеджер по сотрудникам, старший менеджер) --- *@
+                @if (canAccessClients)
+                {
+                    <div class="nav-item px-3">
+                        <a class="nav-link" @onclick="ToggleClientsMenu" style="cursor:pointer;">
+                            <span class="bi bi-people-fill"></span> Клиенты
+                            <span class="ms-2">@((clientsExpanded ? "▾" : "▸"))</span>
+                        </a>
 
-            <div class="nav-item px-3">
-                <NavLink class="nav-link" href="/warehouse" @onclick="GoToWarehouses">
-                    <span class="bi bi-list-check" aria-hidden="true"></span> Складской учет
-                </NavLink>
-            </div>
+                        @if (clientsExpanded)
+                        {
+                            <div class="nav-submenu">
+                                <NavLink class="nav-link small" href="/clients">• Все клиенты</NavLink>
+                                <NavLink class="nav-link small" href="/clients/create">• Добавить клиента</NavLink>
+                                <NavLink class="nav-link small" href="/clients/search/details">• Найти клиента (просмотр)</NavLink>
+                                <NavLink class="nav-link small" href="/clients/search/edit">• Найти клиента (изменить)</NavLink>
+                                <NavLink class="nav-link small" href="/clients/search/delete">• Найти клиента (удалить)</NavLink>
+                            </div>
+                        }
+                    </div>
+                }
 
-            <div class="nav-item px-3">
-                <NavLink class="nav-link" href="/logs" @onclick="GoToWarehousesLogs">
-                    <span class="bi bi-list-check" aria-hidden="true"></span> Логи
-                </NavLink>
-            </div>
+                @* --- Заказы (создание) --- *@
+                @if (canCreateOrders)
+                {
+                    <div class="nav-item px-3">
+                        <NavLink class="nav-link" href="/orders/create">
+                            <span class="bi bi-bag-plus" aria-hidden="true"></span> Новый заказ
+                        </NavLink>
+                    </div>
+                }
+
+                @* --- Заказы (список / мои заказы) --- *@
+                @if (canViewOrders)
+                {
+                    <div class="nav-item px-3">
+                        <NavLink class="nav-link" href="/orders">
+                            <span class="bi bi-list-check" aria-hidden="true"></span>
+                            @(isAdmin || Session.HasRole("Оператор по заказам") ? "Заказы" : "Мои заказы")
+                        </NavLink>
+                    </div>
+                }
+
+                @* --- Складской учет --- *@
+                @if (canWarehouse)
+                {
+                    @* <div class="nav-item px-3">
+                        <NavLink class="nav-link" href="/warehouse">
+                            <span class="bi bi-box-seam" aria-hidden="true"></span> Складской учет
+                        </NavLink>
+                    </div> *@
+                    <div class="nav-item px-3">
+                        <a class="nav-link" @onclick="ToggleWarehouseMenu" style="cursor:pointer;">
+                            <span class="bi bi-box-seam" aria-hidden="true"></span> Складской учет
+                            <span class="ms-2">@((warehouseExpanded ? "▾" : "▸"))</span>
+                        </a>
+
+                        @if (warehouseExpanded)
+                        {
+                            <div class="nav-submenu">
+                                <NavLink class="nav-link small" href="/warehouse">• Общий вид всех складов</NavLink>
+                                <NavLink class="nav-link small" href="/warehouse/1">• Большой склад</NavLink>
+                                <NavLink class="nav-link small" href="/warehouse/2">• Малый склад</NavLink>
+                            </div>
+                        }
+                    </div>
+                }
+
+                @* --- Логи --- *@
+                @if (canViewLogs)
+                {
+                    <div class="nav-item px-3">
+                        <NavLink class="nav-link" href="/logs">
+                            <span class="bi bi-list-columns" aria-hidden="true"></span> Логи
+                        </NavLink>
+                    </div>
+                }
+            }
 
             <hr />
-
             <div class="nav-item px-3">
                 <NavLink class="nav-link" href="/profile">
                     <span class="bi bi-person-circle" aria-hidden="true"></span>
                     Профиль (@Session.CurrentUser!.FirstName)
                 </NavLink>
             </div>
-
             <div class="nav-item px-3">
                 <button class="btn btn-link nav-link text-danger p-0" @onclick="Logout">
                     <span class="bi bi-box-arrow-right" aria-hidden="true"></span> Выйти
                 </button>
             </div>
         }
-        @* ----- ПУБЛИЧНЫЕ ССЫЛКИ (для НЕавторизованных) ----- *@
         else
         {
             <div class="nav-item px-3">
@@ -86,37 +162,52 @@
 </div>
 
 @code {
+    private bool clientsExpanded = false;
+    private bool warehouseExpanded = false;
+    private void ToggleClientsMenu()
+    {
+        clientsExpanded = !clientsExpanded;
+    }
+
     protected override void OnInitialized()
     {
         Session.OnChange += StateHasChanged;
     }
-    private void GoToClients() => NavigateIfAuthorized("/clients");
-    private void GoToCreateOrder() => NavigateIfAuthorized("/orders/create");
-    private void GoToOrders() => NavigateIfAuthorized("/orders");
-    private void GoToWarehouses() => NavigateIfAuthorized("/warehouse");
-    private void GoToWarehousesLogs() => NavigateIfAuthorized("/logs");
-
-
-    private void NavigateIfAuthorized(string url)
+    private void ToggleWarehouseMenu()
     {
-        if (Session.IsLoggedIn)
-        {
-            Navigation.NavigateTo(url);
-        }
-        else
-        {
-            Navigation.NavigateTo("/login");
-        }
+        warehouseExpanded = !warehouseExpanded;
     }
-    private void CheckAccess(string url)
+    private void GoToHome()
     {
-        if (!Session.IsLoggedIn)
+        if (!Session.IsLoggedIn || Session.CurrentRole == "Неопределено")
         {
-            Navigation.NavigateTo("/login");
+            Navigation.NavigateTo("/");
+            return;
         }
-        else
+
+        switch (Session.CurrentRole)
         {
-            Navigation.NavigateTo(url);
+            case "Курьер":
+                Navigation.NavigateTo("/dashboard/courier");
+                break;
+            case "Сборщик":
+                Navigation.NavigateTo("/dashboard/picker");
+                break;
+            case "Менеджер по сотрудникам":
+                Navigation.NavigateTo("/dashboard/employee-manager");
+                break;
+            case "Оператор по заказам":
+                Navigation.NavigateTo("/dashboard/order-operator");
+                break;
+            case "Старший менеджер":
+                Navigation.NavigateTo("/dashboard/senior-manager");
+                break;
+            case "Администратор":
+                Navigation.NavigateTo("/dashboard/admin");
+                break;
+            default:
+                Navigation.NavigateTo("/");
+                break;
         }
     }
 

@@ -22,6 +22,8 @@ namespace DeliverySystemApp
             builder.Services.AddSingleton<UserSessionService>();
             builder.Services.AddScoped<WarehouseService>();
             builder.Services.AddScoped<WarehouseLogService>();
+            builder.Services.AddScoped<EmployeeManagementService>();
+
 
 
 

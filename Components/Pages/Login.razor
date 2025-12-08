@@ -1,37 +1,95 @@
 ﻿@page "/login"
+@using DeliverySystemApp.Models
 @using DeliverySystemApp.Services
+@using DeliverySystemApp.Data
+@using Microsoft.EntityFrameworkCore
 @inject LoginService LoginService
+@inject AppDbContext Db
 @inject NavigationManager Navigation
 
 <div class="registrData">
-    <label class="labelInput" for="phone">Номер телефона</label>
-    <input @bind="phone" type="text" id="phone" />
+    <label class="labelInput" for="selectedEmployee">Сотрудник</label>
+    <select @bind="selectedEmployeeId" class="form-control" id="selectedEmployee">
+        <option value="">-- Выберите сотрудника --</option>
+        @if (employees != null)
+        {
+            @foreach (var e in employees)
+            {
+                <option value="@e.EmployeeId">@e.FirstName @e.LastName (@e.Position.Name)</option>
+            }
+        }
+    </select>
 
-    <label class="labelInput" for="password">Пароль</label>
-    <input @bind="password" type="password" id="password" />
+    <label class="labelInput mt-2" for="password">Пароль</label>
+    <input @bind="password" type="password" id="password" class="form-control" autocomplete="off" />
 
-    <button @onclick="ValidateData" class="loginBtn">Войти</button>
+    <button @onclick="ValidateData" class="loginBtn mt-3">Войти</button>
     <p style="color:red">@error</p>
 
     <a href="/registration">Нету аккаунта? Зарегистрироваться</a>
 </div>
 
 @code {
-    private string error = string.Empty;
-    private string phone = string.Empty;
+    private List<Employee>? employees;
+    private int? selectedEmployeeId;
     private string password = string.Empty;
+    private string error = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        employees = await Db.Employees.Include(e => e.Position).ToListAsync();
+    }
 
     private async Task ValidateData()
     {
-        bool success = await LoginService.AuthenticateUserAsync(phone, password);
-
-        if (success)
+        if (selectedEmployeeId == null)
         {
-            Navigation.NavigateTo("/", forceLoad: true);
+            error = "Выберите сотрудника";
+            return;
+        }
+
+        var employee = employees!.FirstOrDefault(e => e.EmployeeId == selectedEmployeeId.Value);
+        if (employee == null)
+        {
+            error = "Сотрудник не найден";
+            return;
+        }
+
+        bool verified = BCrypt.Net.BCrypt.Verify(password, employee.Password);
+        if (verified)
+        {
+            LoginService.SetSession(employee);
+
+            // Перенаправление по роли
+            switch (employee.PositionId)
+            {
+                case 1: // Курьер
+                    Navigation.NavigateTo("/dashboard/courier");
+                    break;
+                case 2: // Сборщик
+                    Navigation.NavigateTo("/dashboard/picker");
+                    break;
+                case 3: // Менеджер по сотрудникам
+                    Navigation.NavigateTo("/dashboard/employee-manager");
+                    break;
+                case 4: // Администратор
+                    Navigation.NavigateTo("/dashboard/admin");
+                    break;
+                case 5: // Оператор по заказам
+                    Navigation.NavigateTo("/dashboard/order-operator");
+                    break;
+                case 6: // Старший менеджер
+                    Navigation.NavigateTo("/dashboard/senior-manager");
+                    break;
+                case 100: // Неопределено
+                default:
+                    Navigation.NavigateTo("/");
+                    break;
+            }
         }
         else
         {
-            error = "Неверный номер телефона или пароль";
+            error = "Неверный пароль";
         }
     }
 }

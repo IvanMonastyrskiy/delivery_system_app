@@ -1,1 +1,86 @@
 ﻿@page "/"
+@using DeliverySystemApp.Services
+@inject UserSessionService Session
+
+<style>
+        .card:hover {
+          transform: translateY(-3px);
+          transition: 0.2s ease-in-out;
+          box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1);
+        }
+
+</style>
+
+<div class="container mt-4">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">Добро пожаловать в <span class="text-primary">DeliverySystemApp</span></h1>
+        <p class="lead text-muted mt-3">
+            Современная система для управления доставкой, заказами и складом.<br />
+            Мы помогаем вашему бизнесу работать быстро, слаженно и без ошибок.
+        </p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <span class="bi bi-truck fs-1 text-primary"></span>
+                    </div>
+                    <h5 class="card-title">Быстрая доставка</h5>
+                    <p class="card-text text-muted">
+                        Наши курьеры оперативно доставляют заказы по городу, обеспечивая точность и пунктуальность.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <span class="bi bi-box-seam fs-1 text-success"></span>
+                    </div>
+                    <h5 class="card-title">Учет на складе</h5>
+                    <p class="card-text text-muted">
+                        Контроль остатков, движение товаров и прозрачная история операций — всё в одном месте.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <span class="bi bi-person-badge fs-1 text-warning"></span>
+                    </div>
+                    <h5 class="card-title">Управление персоналом</h5>
+                    <p class="card-text text-muted">
+                        Гибкое назначение ролей и отслеживание смен — система подстраивается под ваш бизнес.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5 text-center">
+        <h4>Почему выбирают нас</h4>
+        <p class="text-muted mb-4">
+            Надежность, автоматизация и простота — это то, что делает DeliverySystemApp удобной для всей команды.
+        </p>
+    </div>
+    
+
+    @if (Session.IsLoggedIn &&
+        string.Equals(Session.CurrentRole, "Неопределено", StringComparison.OrdinalIgnoreCase))
+    {
+        <div class="alert alert-warning mt-5 text-center shadow-sm">
+            <h5 class="mb-2"><i class="bi bi-exclamation-triangle-fill"></i> Внимание!</h5>
+            <p class="mb-0">
+                Ваша роль в системе пока <strong>не назначена</strong>.<br />
+                Пожалуйста, обратитесь к администратору для получения доступа к функциям.
+            </p>
+        </div>
+    }
+
+</div>

@@ -1,17 +1,47 @@
-﻿@inherits LayoutComponentBase
+﻿@using DeliverySystemApp.Services
+@inherits LayoutComponentBase
 
-<div class="page">
-    <div class="sidebar">
-        <NavMenu />
-    </div>
-
-    <main>
-        <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeliverySystemApp</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+    <div class="page">
+        <div class="sidebar">
+            <NavMenu />
         </div>
 
-        <article class="content px-4">
-            @Body
-        </article>
-    </main>
-</div>
+        <main>
+            <div class="top-row px-4 auth-bar">
+                <div class="d-flex align-items-center">
+                    @if (Session.IsLoggedIn)
+                    {
+                        <span class="text-muted me-3">
+                            <i class="bi bi-person-circle me-1"></i>
+                            @Session.CurrentUser?.FirstName
+                        </span>
+                        <span class="badge bg-primary">@Session.CurrentRole</span>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Гость</span>
+                    }
+                </div>
+            </div>
+
+            <article class="content px-4 py-3">
+                @Body
+            </article>
+        </main>
+    </div>
+</body>
+</html>
+
+@code {
+    [Inject] protected UserSessionService Session { get; set; } = default!;
+}

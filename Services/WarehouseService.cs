@@ -16,7 +16,14 @@ namespace DeliverySystemApp.Services
             _logService = logService;
             _sessionService = sessionService;
         }
-
+        public async Task<Warehouse?> GetWarehouseByIdAsync(int warehouseId)
+        {
+            return await _context.Warehouses
+                .Include(w => w.WarehouseProducts!)
+                    .ThenInclude(wp => wp.Product!)
+                        .ThenInclude(p => p.Category)
+                .FirstOrDefaultAsync(w => w.WarehouseId == warehouseId);
+        }
         public async Task<List<Warehouse>> GetWarehousesAsync()
         {
             return await _context.Warehouses

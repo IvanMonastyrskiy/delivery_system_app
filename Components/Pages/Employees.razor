@@ -1,0 +1,130 @@
+﻿@page "/employees"
+@using DeliverySystemApp.Models
+@using DeliverySystemApp.Services
+@inject EmployeeManagementService EmployeeService
+@inject UserSessionService Session
+@inject NavigationManager Navigation
+
+<h3 class="mb-4 page-title">Управление сотрудниками</h3>
+
+@if (!Session.IsLoggedIn)
+{
+    <div class="alert alert-danger">Вы не авторизованы. Пожалуйста, войдите в систему.</div>
+}
+else if (!Session.HasRole("Администратор", "Менеджер по сотрудникам"))
+{
+    <div class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        У вас нет прав для просмотра этой страницы.
+    </div>
+}
+else if (employees == null)
+{
+    <p>Загрузка данных...</p>
+}
+else
+{
+    <div class="employee-table-card">
+        <table class="table table-hover table-striped align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Имя</th>
+                    <th>Фамилия</th>
+                    <th>Телефон</th>
+                    <th>Роль</th>
+                    <th>Изменить</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var e in employees)
+                {
+                    <tr>
+                        <td>@e.EmployeeId</td>
+                        <td>@e.FirstName</td>
+                        <td>@e.LastName</td>
+                        <td>@e.Phone</td>
+                        <td>
+                            <select class="form-select employee-role-select" @bind="e.PositionId">
+                                @foreach (var p in positions)
+                                {
+                                    <option value="@p.PositionId">@p.Name</option>
+                                }
+                            </select>
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-primary" @onclick="() => SaveRole(e)">
+                                <i class="bi bi-save"></i> Сохранить
+                            </button>
+
+                            <details class="mt-2 help-details">
+                                <summary>Что делает эта кнопка?</summary>
+                                <p>Обновляет роль сотрудника в таблице <strong>Employee</strong>.</p>
+                                <pre>UPDATE "Employee"
+        SET position_id = @@PositionId
+        WHERE employee_id = @@EmployeeId;</pre>
+
+                                <p><strong>Текущие данные:</strong></p>
+                                <table class="table table-bordered table-sm small">
+                                    <thead>
+                                        <tr>
+                                            <th>employee_id</th>
+                                            <th>first_name</th>
+                                            <th>last_name</th>
+                                            <th>phone</th>
+                                            <th>position_id</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>@e.EmployeeId</td>
+                                            <td>@e.FirstName</td>
+                                            <td>@e.LastName</td>
+                                            <td>@e.Phone</td>
+                                            <td>@e.PositionId</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </details>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <div class="alert alert-info mt-3">@message</div>
+}
+
+@code {
+    private List<Employee>? employees;
+    private List<Position>? positions;
+    private string? message;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Session.IsLoggedIn && Session.HasRole("Администратор", "Менеджер по сотрудникам"))
+        {
+            employees = await EmployeeService.GetAllEmployeesAsync();
+            positions = await EmployeeService.GetAllPositionsAsync();
+        }
+    }
+
+    private async Task SaveRole(Employee e)
+    {
+        if (positions == null) return;
+
+        bool ok = await EmployeeService.UpdateEmployeeRoleAsync(e.EmployeeId, e.PositionId);
+        if (ok)
+        {
+            message = $"Роль сотрудника {e.FirstName} обновлена успешно!";
+        }
+        else
+        {
+            message = $"Ошибка при обновлении сотрудника {e.FirstName}.";
+        }
+    }
+}

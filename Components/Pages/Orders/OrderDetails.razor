@@ -34,6 +34,25 @@ else
                 <div class="card-body">
                     <h5>Информация</h5>
                     <p><strong>Клиент:</strong> @order.Client.FirstName @order.Client.LastName</p>
+                    <p><strong>Телефон:</strong> @order.Client.Phone</p>
+                    <p><strong>Email:</strong> @order.Client.Email</p>
+
+                    @if (order.Client.Addresses.Any())
+                    {
+                        var addr = order.Client.Addresses.First();
+                        <p>
+                            <strong>Адрес доставки:</strong>
+                            @($"{addr.City}, {addr.Street}, д. {addr.House}" +
+                                                (string.IsNullOrWhiteSpace(addr.Apartment) ? "" : $", кв. {addr.Apartment}") +
+                                                (string.IsNullOrWhiteSpace(addr.Floor) ? "" : $", этаж {addr.Floor}") +
+                                                (string.IsNullOrWhiteSpace(addr.Comment) ? "" : $", {addr.Comment}"))
+                </p>
+                                }
+                    else
+                    {
+                        <p><strong>Адрес доставки:</strong> Не указан</p>
+                    }
+
                     <p><strong>Дата:</strong> @order.RegisteredAt.ToString("dd.MM.yyyy HH:mm")</p>
                     <p><strong>Сумма:</strong> @order.TotalPrice?.ToString("F2") ₽</p>
                     <p><strong>Сборщик:</strong> @(order.Picker?.FirstName ?? "—")</p>

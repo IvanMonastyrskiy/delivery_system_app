@@ -19,7 +19,32 @@ else
         <p><b>Email:</b> @client.Email</p>
     </div>
 
-    <h4>Заказы</h4>
+    <h4>Адреса</h4>
+    @if (client.Addresses == null || !client.Addresses.Any())
+    {
+        <p>Адреса не указаны.</p>
+    }
+    else
+    {
+        <ul class="list-group">
+            @foreach (var a in client.Addresses)
+            {
+                <li class="list-group-item">
+                    <strong>@a.City</strong>, ул. @a.Street, д. @a.House
+                    @if (!string.IsNullOrWhiteSpace(a.Apartment))
+                    {
+                        <span>, кв. @a.Apartment</span>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(a.Comment))
+                    {
+                        <div><em>@a.Comment</em></div>
+                    }
+                </li>
+            }
+        </ul>
+    }
+
+    <h4 class="mt-3">Заказы</h4>
     @if (orders == null)
     {
         <p>Загрузка заказов...</p>
@@ -40,15 +65,15 @@ else
                 </tr>
             </thead>
             <tbody>
-            @foreach (var order in orders)
-            {
-                <tr>
-                    <td>@order.OrderId</td>
-                    <td>@order.RegisteredAt</td>
-                    <td>@order.Status</td>
-                    <td>@order.TotalPrice</td>
-                </tr>
-            }
+                @foreach (var order in orders)
+                {
+                    <tr>
+                        <td>@order.OrderId</td>
+                        <td>@order.RegisteredAt</td>
+                        <td>@order.Status</td>
+                        <td>@order.TotalPrice</td>
+                    </tr>
+                }
             </tbody>
         </table>
     }

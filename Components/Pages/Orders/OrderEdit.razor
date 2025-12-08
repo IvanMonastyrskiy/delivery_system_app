@@ -28,7 +28,48 @@ else
                 </div>
 
                 <button type="submit" class="btn btn-primary me-2">Сохранить</button>
+                <details class="mt-1">
+                    <summary>Что делает эта кнопка?</summary>
+                    <p>Сохраняет изменения статуса заказа в таблице <strong>Order</strong>.</p>
+                    <p><strong>SQL (пример EF Core):</strong></p>
+                    <pre>
+    UPDATE "Order"
+    SET status = '@order.Status'
+    WHERE order_id = @OrderId;
+                        </pre>
+                    <p><strong>Таблица <em>Order</em> с текущими данными:</strong></p>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>order_id</th>
+                                <th>client_id</th>
+                                <th>picker_id</th>
+                                <th>courier_id</th>
+                                <th>status</th>
+                                <th>registered_at</th>
+                                <th>total_price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>@order.OrderId</td>
+                                <td>@order.ClientId</td>
+                                <td>@order.PickerId</td>
+                                <td>@order.CourierId</td>
+                                <td>@order.Status</td>
+                                <td>@order.RegisteredAt.ToString("yyyy-MM-dd HH:mm")</td>
+                                <td>@order.TotalPrice?.ToString("F2")</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </details>
+
                 <button type="button" class="btn btn-secondary" @onclick="CancelEdit">Отмена</button>
+                <details class="mt-1">
+                    <summary>Что делает эта кнопка?</summary>
+                    <p>Возвращает на страницу просмотра заказа без сохранения изменений.</p>
+                    <p><strong>SQL:</strong> никаких изменений в базе не происходит.</p>
+                </details>
             </div>
 
             <div class="col-md-4">
@@ -58,6 +99,41 @@ else
                                 }
                             </ul>
                             <div class="mt-2 text-end"><strong>Итого: @order.TotalPrice?.ToString("F2") ₽</strong></div>
+                            <details class="mt-1">
+                                <summary>SQL / Таблица товаров заказа</summary>
+                                <p>Товары связаны с заказом через таблицу <strong>OrderProduct</strong>:</p>
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>product_id</th>
+                                            <th>name</th>
+                                            <th>price</th>
+                                            <th>quantity</th>
+                                            <th>sum</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var op in order.OrderProducts)
+                                        {
+                                            <tr>
+                                                <td>@op.ProductId</td>
+                                                <td>@op.Product.Name</td>
+                                                <td>@op.Product.Price</td>
+                                                <td>@op.Quantity</td>
+                                                <td>@(op.Product.Price* op.Quantity)</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                                <p><strong>SQL (пример EF Core):</strong></p>
+                                <pre>
+        -- Получение товаров заказа
+        SELECT p.product_id, p.name, p.price, op.quantity
+        FROM "OrderProduct" op
+        JOIN "Product" p ON op.product_id = p.product_id
+        WHERE op.order_id = @OrderId;
+                                        </pre>
+                            </details>
                         }
                         else
                         {

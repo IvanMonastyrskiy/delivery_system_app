@@ -12,7 +12,6 @@ namespace DeliverySystemApp.Services
         {
             _context = context;
         }
-
         public async Task<List<Order>> GetOrdersAsync()
         {
             return await _context.Orders
@@ -21,18 +20,28 @@ namespace DeliverySystemApp.Services
                 .Include(o => o.Picker)
                 .ToListAsync();
         }
-
-        public async Task<Order?> GetOrderByIdAsync(int id)
+        public async Task<Order?> GetOrderByIdAsync(int orderId)
         {
             return await _context.Orders
-                .Include(o => o.Client)
-                .Include(o => o.Courier)
-                .Include(o => o.Picker)
+                .Include(o => o.Client)     
+                    .ThenInclude(c => c.Addresses)   
                 .Include(o => o.OrderProducts)
-                    .ThenInclude(op => op.Product)
-                .FirstOrDefaultAsync(o => o.OrderId == id);
+                    .ThenInclude(op => op.Product) 
+                .Include(o => o.Picker)
+                .Include(o => o.Courier)
+                .FirstOrDefaultAsync(o => o.OrderId == orderId);
         }
 
+        //public async Task<Order?> GetOrderByIdAsync(int id)
+        //{
+        //    return await _context.Orders
+        //        .Include(o => o.Client)
+        //        .Include(o => o.Courier)
+        //        .Include(o => o.Picker)
+        //        .Include(o => o.OrderProducts)
+        //            .ThenInclude(op => op.Product)
+        //        .FirstOrDefaultAsync(o => o.OrderId == id);
+        //}
         public async Task<int> CreateOrderAsync(Order order, List<OrderProduct> products)
         {
             try

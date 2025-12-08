@@ -16,6 +16,7 @@ namespace DeliverySystemApp.Services
         public async Task<List<Client>> GetClientsAsync()
         {
             return await _context.Clients
+                .Include(c => c.Addresses) // Подгружаем адреса
                 .AsNoTracking()
                 .ToListAsync();
         }
@@ -24,6 +25,7 @@ namespace DeliverySystemApp.Services
         {
             return await _context.Clients
                 .Include(c => c.Orders)
+                .Include(c => c.Addresses) // Подгружаем адреса
                 .FirstOrDefaultAsync(c => c.ClientId == id);
         }
 
@@ -32,12 +34,26 @@ namespace DeliverySystemApp.Services
             return await _context.Orders
                 .Where(o => o.ClientId == clientId)
                 .Include(o => o.OrderProducts)
+                .Include(o => o.Client)
+                    .ThenInclude(c => c.Addresses)
                 .ToListAsync();
         }
 
-        public async Task AddClientAsync(Client client)
+
+        public async Task AddClientAsync(Client client, Address? address = null)
         {
             _context.Clients.Add(client);
+            if (address != null)
+            {
+                address.Client = client;
+                _context.Addresses.Add(address);
+            }
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task AddAddressAsync(Address address)
+        {
+            _context.Addresses.Add(address);
             await _context.SaveChangesAsync();
         }
 
@@ -49,9 +65,10 @@ namespace DeliverySystemApp.Services
 
         public async Task DeleteClientAsync(int id)
         {
-            var client = await _context.Clients.FindAsync(id);
+            var client = await _context.Clients.Include(c => c.Addresses).FirstOrDefaultAsync(c => c.ClientId == id);
             if (client != null)
             {
+                _context.Addresses.RemoveRange(client.Addresses);
                 _context.Clients.Remove(client);
                 await _context.SaveChangesAsync();
             }

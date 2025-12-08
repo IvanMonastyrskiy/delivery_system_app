@@ -1,0 +1,43 @@
+﻿@page "/clients/delete/{ClientId:int}"
+@using DeliverySystemApp.Services
+@using DeliverySystemApp.Models
+@inject ClientService ClientService
+@inject NavigationManager Navigation
+
+<h3>Удалить клиента</h3>
+
+@if (client == null)
+{
+    <p>Загрузка...</p>
+}
+else
+{
+    <p>Вы уверены, что хотите удалить клиента:</p>
+
+    <ul>
+        <li><b>@client.FirstName @client.LastName</b></li>
+        <li>@client.Email</li>
+        <li>@client.Phone</li>
+    </ul>
+
+    <button class="btn btn-danger" @onclick="Delete">Удалить</button>
+    <button class="btn btn-secondary" @onclick="Cancel">Отмена</button>
+}
+
+@code {
+    [Parameter] public int ClientId { get; set; }
+    private Client? client;
+
+    protected override async Task OnInitializedAsync()
+    {
+        client = await ClientService.GetClientByIdAsync(ClientId);
+    }
+
+    private async Task Delete()
+    {
+        await ClientService.DeleteClientAsync(ClientId);
+        Navigation.NavigateTo("/clients");
+    }
+
+    private void Cancel() => Navigation.NavigateTo("/clients");
+}

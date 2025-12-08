@@ -1,0 +1,50 @@
+﻿@page "/dashboard/admin"
+@using DeliverySystemApp.Services
+@inject UserSessionService Session
+
+<div class="container mt-4">
+    <h2 class="mb-4">Панель администратора</h2>
+    <p>Добро пожаловать, @Session.CurrentUser!.FirstName! У вас полный доступ ко всем функциям системы.</p>
+
+    <div class="row g-4 mt-3">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100 text-center">
+                <div class="card-body">
+                    <span class="bi bi-people-gear fs-1 text-primary"></span>
+                    <h5 class="card-title mt-2">Сотрудники</h5>
+                    <p class="card-text text-muted">Управляйте всеми сотрудниками и их ролями.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100 text-center">
+                <div class="card-body">
+                    <span class="bi bi-list-check fs-1 text-success"></span>
+                    <h5 class="card-title mt-2">Заказы</h5>
+                    <p class="card-text text-muted">Полный контроль над всеми заказами, от создания до доставки.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100 text-center">
+                <div class="card-body">
+                    <span class="bi bi-box-seam fs-1 text-warning"></span>
+                    <h5 class="card-title mt-2">Склад</h5>
+                    <p class="card-text text-muted">Полный контроль остатков и движений товаров на складе.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-3">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100 text-center">
+                <div class="card-body">
+                    <span class="bi bi-list-columns fs-1 text-info"></span>
+                    <h5 class="card-title mt-2">Логи</h5>
+                    <p class="card-text text-muted">Отслеживание действий пользователей и истории изменений системы.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

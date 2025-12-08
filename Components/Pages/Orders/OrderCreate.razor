@@ -39,6 +39,32 @@ else
 
             <input type="number" class="form-control d-inline-block w-25 ms-2" @bind="selectedQuantity" min="1" placeholder="Кол-во" />
             <button class="btn btn-success ms-2" @onclick="AddProduct">Добавить</button>
+            <details class="mt-1">
+                <summary>Что делает эта кнопка?</summary>
+                <p>Добавляет выбранный продукт с указанным количеством в список товаров заказа.</p>
+                <p><strong>Таблица <em>OrderProduct (виртуально)</em>:</strong></p>
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>product_id</th>
+                            <th>name</th>
+                            <th>price</th>
+                            <th>quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var op in orderProducts)
+                        {
+                            <tr>
+                                <td>@op.ProductId</td>
+                                <td>@op.Product.Name</td>
+                                <td>@op.Product.Price</td>
+                                <td>@op.Quantity</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </details>
         </div>
 
         @if (orderProducts.Any())
@@ -89,7 +115,76 @@ else
         </select>
 
         <button class="btn btn-primary mt-4" @onclick="SaveOrder">Оформить заказ</button>
+        <details class="mt-1">
+            <summary>Что делает эта кнопка?</summary>
+            <p>Создает новый заказ в таблице <strong>Order</strong> и добавляет товары в таблицу <strong>OrderProduct</strong>.</p>
+            <p><strong>SQL (пример EF Core):</strong></p>
+            <pre>
+    INSERT INTO "Order" (client_id, picker_id, courier_id, status, registered_at, total_price)
+    VALUES (@selectedClientId, @selectedPickerId, @selectedCourierId, 'Оформлен', @@RegisteredAt, @totalPrice);
+
+    -- Для каждого товара в orderProducts:
+    INSERT INTO "OrderProduct" (order_id, product_id, quantity)
+    VALUES (@@order.OrderId, @@ProductId, @@Quantity);
+                </pre>
+
+            <p><strong>Таблицы с текущими данными формы:</strong></p>
+
+            <p><em>Таблица <strong>Order</strong> (новый заказ):</em></p>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>client_id</th>
+                        <th>picker_id</th>
+                        <th>courier_id</th>
+                        <th>status</th>
+                        <th>registered_at</th>
+                        <th>total_price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>@selectedClientId</td>
+                        <td>@selectedPickerId</td>
+                        <td>@selectedCourierId</td>
+                        <td>Оформлен</td>
+                        <td>@DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>@totalPrice</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p><em>Таблица <strong>OrderProduct</strong> (товары заказа):</em></p>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>product_id</th>
+                        <th>name</th>
+                        <th>price</th>
+                        <th>quantity</th>
+                        <th>sum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var op in orderProducts)
+                    {
+                        <tr>
+                            <td>@op.ProductId</td>
+                            <td>@op.Product.Name</td>
+                            <td>@op.Product.Price</td>
+                            <td>@op.Quantity</td>
+                            <td>@(op.Product.Price* op.Quantity)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </details>
+
         <button class="btn btn-secondary mt-4" @onclick="Cancel">Отмена</button>
+        <details class="mt-1">
+            <summary>Что делает эта кнопка?</summary>
+            <p>Возвращает на страницу списка заказов без сохранения нового заказа.</p>
+        </details>
     </div>
 }
 
@@ -147,6 +242,7 @@ else
     {
         if (selectedClientId == null || !orderProducts.Any())
             return;
+
         decimal calculatedTotal = orderProducts.Sum(p => p.Product.Price * p.Quantity);
         var order = new Order
         {
