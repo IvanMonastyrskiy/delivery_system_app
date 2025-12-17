@@ -23,16 +23,16 @@
 <h3 class="reg">Регистрация</h3>
 <div class="registrData">
     <label class="labelInput" for="name">Имя</label>
-    <input @bind="name" type="text" id="name"/>
+    <input @bind="name" type="text" id="name" autocomplete="off" />
 
     <label class="labelInput" for="surname">Фамилия</label>
-    <input @bind="surname" type="text" id="surname"/>
+    <input @bind="surname" type="text" id="surname" autocomplete="off" />
 
     <label class="labelInput" for="phone">Номер телефона</label>
-    <input @bind="phone" type="text" id="phone"/>
+    <input @bind="phone" type="text" id="phone" autocomplete="off" />
 
     <label class="labelInput" for="password">Пароль</label>
-    <input @bind="password" type="text" id="password" />
+    <input @bind="password" type="password" id="password" autocomplete="off" />
     
     <button @onclick = "ValidateData" class="regBtn">Зарегистрироваться</button>
     <p style="color:red">@error</p>

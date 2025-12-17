@@ -12,12 +12,12 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>f7divl0d0q</Fingerprint>
-      <Integrity>W0Zow6qFsXl807ISMjeinksSHZxjnbrcUX8YpXpiX0E=</Integrity>
+      <Fingerprint>j0lk53oli8</Fingerprint>
+      <Integrity>nYeK9QaQOVDoOOcRfPewKnTk3HUEhWYQRArTAgtcOe4=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <FileLength>3355</FileLength>
-      <LastWriteTime>Sun, 23 Nov 2025 15:16:29 GMT</LastWriteTime>
+      <FileLength>4018</FileLength>
+      <LastWriteTime>Mon, 15 Dec 2025 11:11:48 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\app.css'))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\bootstrap\bootstrap.min.css'))">
@@ -92,12 +92,12 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>8fyksaxsxv</Fingerprint>
-      <Integrity>vADMMZIOTljeNWgz65VgudzbP3kOghVsWfjUveXTaTE=</Integrity>
+      <Fingerprint>bm866neauz</Fingerprint>
+      <Integrity>3azRJ7rQKuj06EDEeLHJRhEl84uL//BfThpr/mijND8=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <FileLength>867</FileLength>
-      <LastWriteTime>Sun, 23 Nov 2025 13:35:43 GMT</LastWriteTime>
+      <FileLength>1218</FileLength>
+      <LastWriteTime>Mon, 15 Dec 2025 13:52:47 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\index.html'))</OriginalItemSpec>
     </StaticWebAsset>
   </ItemGroup>

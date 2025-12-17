@@ -1,11 +1,14 @@
 ﻿@page "/employees"
 @using DeliverySystemApp.Models
 @using DeliverySystemApp.Services
+@using System.Text
 @inject EmployeeManagementService EmployeeService
 @inject UserSessionService Session
 @inject NavigationManager Navigation
+@inject ReportService ReportService
+@inject IJSRuntime JS
 
-<h3 class="mb-4 page-title">Управление сотрудниками</h3>
+<h3 class="mb-4 page-title">Персонал</h3>
 
 @if (!Session.IsLoggedIn)
 {
@@ -24,6 +27,24 @@ else if (employees == null)
 }
 else
 {
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <input class="form-control"
+                   placeholder="Поиск по имени, фамилии или телефону"
+                   @bind="searchText" />
+        </div>
+
+        <div class="col-md-4">
+            <select class="form-select" @bind="selectedPositionId">
+                <option value="0">Все роли</option>
+                @foreach (var p in positions!)
+                {
+                    <option value="@p.PositionId">@p.Name</option>
+                }
+            </select>
+        </div>
+    </div>
+
     <div class="employee-table-card">
         <table class="table table-hover table-striped align-middle">
             <thead class="table-dark">
@@ -37,7 +58,7 @@ else
                 </tr>
             </thead>
             <tbody>
-                @foreach (var e in employees)
+                @foreach (var e in FilteredEmployees)
                 {
                     <tr>
                         <td>@e.EmployeeId</td>
@@ -45,7 +66,7 @@ else
                         <td>@e.LastName</td>
                         <td>@e.Phone</td>
                         <td>
-                            <select class="form-select employee-role-select" @bind="e.PositionId">
+                            <select class="form-select employee-role-select" @bind="e.PositionId" disabled="@IsCurrentUser(e)">
                                 @foreach (var p in positions)
                                 {
                                     <option value="@p.PositionId">@p.Name</option>
@@ -58,7 +79,7 @@ else
                             </button>
 
                             <details class="mt-2 help-details">
-                                <summary>Что делает эта кнопка?</summary>
+                                <summary>Просмотр SQL-операции</summary>
                                 <p>Обновляет роль сотрудника в таблице <strong>Employee</strong>.</p>
                                 <pre>UPDATE "Employee"
         SET position_id = @@PositionId
@@ -91,6 +112,16 @@ else
                 }
             </tbody>
         </table>
+        <div class="mt-3 d-flex gap-2">
+            <button class="btn btn-success" @onclick="ExportExcel">
+                <i class="bi bi-file-earmark-spreadsheet"></i> Сформировать Excel
+            </button>
+
+            <button class="btn btn-primary" @onclick="ExportHtml">
+                <i class="bi bi-file-earmark-text"></i> Сформировать HTML
+            </button>
+        </div>
+
     </div>
 }
 
@@ -113,6 +144,26 @@ else
         }
     }
 
+    private string searchText = "";
+    private int selectedPositionId = 0;
+
+    private IEnumerable<Employee> FilteredEmployees =>
+        employees!
+            .Where(e =>
+                (string.IsNullOrWhiteSpace(searchText)
+                 || e.FirstName.Contains(searchText, StringComparison.OrdinalIgnoreCase)
+                 || e.LastName.Contains(searchText, StringComparison.OrdinalIgnoreCase)
+                 || e.Phone.Contains(searchText))
+                &&
+                (selectedPositionId == 0 || e.PositionId == selectedPositionId)
+            );
+    
+    private bool IsCurrentUser(Employee e)
+    {
+        return Session.CurrentUser?.EmployeeId == e.EmployeeId;
+    }
+
+
     private async Task SaveRole(Employee e)
     {
         if (positions == null) return;
@@ -127,4 +178,37 @@ else
             message = $"Ошибка при обновлении сотрудника {e.FirstName}.";
         }
     }
+    private async Task ExportExcel()
+    {
+        if (employees == null || positions == null) return;
+
+        try
+        {
+            var filePath = await ReportService.GenerateExcelFileAsync(FilteredEmployees, positions);
+
+            await Launcher.Default.OpenAsync(new OpenFileRequest
+            {
+                File = new ReadOnlyFile(filePath)
+            });
+        }
+        catch (Exception ex)
+        {
+            message = $"Ошибка при формировании Excel: {ex.Message}";
+        }
+    }
+
+
+
+
+    private async Task ExportHtml()
+    {
+        if (employees == null || positions == null) return;
+
+        var htmlContent = ReportService.GenerateHtmlReport(FilteredEmployees, positions);
+        var fileName = $"Employees_{DateTime.Now:yyyyMMdd_HHmmss}.html";
+        var bytes = Encoding.UTF8.GetBytes(htmlContent);
+
+        await JS.InvokeVoidAsync("saveAsFile", fileName, Convert.ToBase64String(bytes));
+    }
+
 }

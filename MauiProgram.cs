@@ -2,6 +2,7 @@
 using DeliverySystemApp.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using OfficeOpenXml;
 
 namespace DeliverySystemApp
 {
@@ -10,6 +11,7 @@ namespace DeliverySystemApp
         public static MauiApp CreateMauiApp()
         {
             var builder = MauiApp.CreateBuilder();
+
             var connectionString = "Host=localhost;Port=5432;Database=food_delivery_db;Username=postgres;Password=20Ivan062005";
             
             builder.Services.AddDbContext<AppDbContext>(options =>
@@ -23,7 +25,7 @@ namespace DeliverySystemApp
             builder.Services.AddScoped<WarehouseService>();
             builder.Services.AddScoped<WarehouseLogService>();
             builder.Services.AddScoped<EmployeeManagementService>();
-
+            builder.Services.AddScoped<ReportService>();
 
 
 

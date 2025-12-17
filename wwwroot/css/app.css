@@ -2,6 +2,9 @@
 html, body {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
+    body.modal-open {
+        overflow: hidden;
+    }
 
 a, .btn-link {
     color: #006bb7;
@@ -87,3 +90,38 @@ h1:focus {
     }
 }
 
+
+.help-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1060;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.help-modal {
+    background: #fff;
+    width: 80%;
+    max-width: 900px;
+    max-height: 90vh;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1050;
+}
+
+.help-header,
+.help-footer {
+    padding: 12px 16px;
+    background: #f8f9fa;
+    flex-shrink: 0;
+}
+
+.help-body {
+    padding: 16px;
+    overflow-y: auto;
+    flex-grow: 1;
+}
