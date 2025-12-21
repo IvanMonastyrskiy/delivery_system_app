@@ -1,7 +1,11 @@
 ﻿@page "/warehouse"
 @using DeliverySystemApp.Models
 @using DeliverySystemApp.Services
+@using System.Text
 @inject WarehouseService WarehouseService
+@inject WarehouseReportService WarehouseReportService
+@inject IJSRuntime JS
+
 
 <h3 class="mb-3">Складской учёт - Все склады</h3>
 
@@ -90,6 +94,15 @@ else
             </div>
         </div>
     }
+    <div class="mb-3 d-flex gap-2">
+        <button class="btn btn-success" @onclick="ExportWarehouseExcel">
+            <i class="bi bi-file-earmark-spreadsheet"></i> Excel
+        </button>
+
+        <button class="btn btn-primary" @onclick="ExportWarehouseHtml">
+            <i class="bi bi-file-earmark-text"></i> HTML
+        </button>
+    </div>
 }
 
 @code {
@@ -179,4 +192,38 @@ else
             Console.WriteLine($"Ошибка добавления: {ex}");
         }
     }
+    private async Task ExportWarehouseExcel()
+    {
+        if (warehouses == null) return;
+
+        try
+        {
+            var filePath = await WarehouseReportService.GenerateExcelAsync(warehouses);
+
+            await Launcher.Default.OpenAsync(new OpenFileRequest
+            {
+                File = new ReadOnlyFile(filePath)
+            });
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Ошибка Excel: {ex.Message}");
+        }
+    }
+
+    private async Task ExportWarehouseHtml()
+    {
+        if (warehouses == null) return;
+
+        var html = WarehouseReportService.GenerateHtml(warehouses);
+        var fileName = $"WarehouseReport_{DateTime.Now:yyyyMMdd_HHmmss}.html";
+        var bytes = Encoding.UTF8.GetBytes(html);
+
+        await JS.InvokeVoidAsync(
+            "saveAsFile",
+            fileName,
+            Convert.ToBase64String(bytes)
+        );
+    }
+
 }

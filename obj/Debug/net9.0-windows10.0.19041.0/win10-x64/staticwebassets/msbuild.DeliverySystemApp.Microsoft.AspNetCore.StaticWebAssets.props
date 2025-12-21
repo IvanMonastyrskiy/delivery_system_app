@@ -72,12 +72,12 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName>ScopedCss</AssetTraitName>
       <AssetTraitValue>ApplicationBundle</AssetTraitValue>
-      <Fingerprint>i7xuzx3cx7</Fingerprint>
-      <Integrity>nloLjRaoGoQjH4Pd/sIbKNume+t0NRbddAZNCQOSu4M=</Integrity>
+      <Fingerprint>5cmafj8wbo</Fingerprint>
+      <Integrity>a1UydKtnskXj+0oJcLYWuZz4cnpw5X5Khrulu7E2Isc=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <FileLength>5481</FileLength>
-      <LastWriteTime>Mon, 10 Nov 2025 11:08:41 GMT</LastWriteTime>
+      <FileLength>5368</FileLength>
+      <LastWriteTime>Sun, 21 Dec 2025 13:33:41 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\DeliverySystemApp.styles.css'))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\index.html'))">

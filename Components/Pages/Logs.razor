@@ -1,8 +1,14 @@
 ﻿@page "/logs"
 @using DeliverySystemApp.Models
 @using DeliverySystemApp.Services
+@using System.Text
+@using Microsoft.Maui.ApplicationModel
+@using Microsoft.Maui.Storage
 @inject WarehouseLogService LogService
 @inject WarehouseService WarehouseService
+@inject WarehouseLogReportService WarehouseLogReportService
+@inject IJSRuntime JS
+
 <h3 class="mb-4">История изменений на складах</h3>
 <div class="row mb-3">
     <div class="col-md-3">
@@ -40,6 +46,15 @@
 <button class="btn btn-primary btn-sm mb-3" @onclick="LoadLogs">
     🔍 Применить фильтры
 </button>
+<div class="mb-3 d-flex gap-2">
+    <button class="btn btn-success btn-sm" @onclick="ExportLogsExcel">
+        <i class="bi bi-file-earmark-spreadsheet"></i> Excel
+    </button>
+
+    <button class="btn btn-primary btn-sm" @onclick="ExportLogsHtml">
+        <i class="bi bi-file-earmark-text"></i> HTML
+    </button>
+</div>
 
 @if (isLoading)
 {
@@ -129,4 +144,38 @@ else
             isLoading = false;
         }
     }
+    private async Task ExportLogsExcel()
+    {
+        if (logs == null || !logs.Any()) return;
+
+        try
+        {
+            var filePath = await WarehouseLogReportService.GenerateExcelAsync(logs);
+
+            await Launcher.Default.OpenAsync(new OpenFileRequest
+            {
+                File = new ReadOnlyFile(filePath)
+            });
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Ошибка экспорта Excel: {ex.Message}");
+        }
+    }
+
+    private async Task ExportLogsHtml()
+    {
+        if (logs == null || !logs.Any()) return;
+
+        var html = WarehouseLogReportService.GenerateHtml(logs);
+        var fileName = $"WarehouseLogs_{DateTime.Now:yyyyMMdd_HHmmss}.html";
+        var bytes = Encoding.UTF8.GetBytes(html);
+
+        await JS.InvokeVoidAsync(
+            "saveAsFile",
+            fileName,
+            Convert.ToBase64String(bytes)
+        );
+    }
+
 }

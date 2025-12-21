@@ -1,1 +1,1 @@
-{"net":{"http_server_properties":{"servers":[{"anonymization":["FAAAAA8AAABodHRwczovLzAuMC4wLjEA",false,0],"server":"https://cdn.jsdelivr.net","supports_spdy":true},{"anonymization":["HAAAABUAAABodHRwczovL21pY3Jvc29mdC5jb20AAAA=",false,0],"server":"https://edge.microsoft.com","supports_spdy":true}],"supports_quic":{"address":"1.1.1.15","used_quic":true},"version":5},"network_qualities":{"CAASABiAgICA+P////8B":"4G","CAESABiAgICA+P////8B":"4G"}}}
+{"net":{"http_server_properties":{"servers":[],"version":5},"network_qualities":{"CAASABiAgICA+P////8B":"4G"}}}

@@ -1,3 +1,2 @@
-2025/12/15-17:22:18.494 36dc Reusing MANIFEST D:\PISdelivery\DeliverySystemApp\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\DeliverySystemApp.exe.WebView2\EBWebView\Default\Sync Data\LevelDB/MANIFEST-000001
-2025/12/15-17:22:18.496 36dc Recovering log #3
-2025/12/15-17:22:18.496 36dc Reusing old log D:\PISdelivery\DeliverySystemApp\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\DeliverySystemApp.exe.WebView2\EBWebView\Default\Sync Data\LevelDB/000003.log 
+2025/12/21-16:34:19.970 afc Creating DB D:\PISdelivery\DeliverySystemApp\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\DeliverySystemApp.exe.WebView2\EBWebView\Default\Sync Data\LevelDB since it was missing.
+2025/12/21-16:34:20.269 afc Reusing MANIFEST D:\PISdelivery\DeliverySystemApp\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\DeliverySystemApp.exe.WebView2\EBWebView\Default\Sync Data\LevelDB/MANIFEST-000001

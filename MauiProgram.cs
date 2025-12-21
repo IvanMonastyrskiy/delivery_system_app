@@ -26,6 +26,10 @@ namespace DeliverySystemApp
             builder.Services.AddScoped<WarehouseLogService>();
             builder.Services.AddScoped<EmployeeManagementService>();
             builder.Services.AddScoped<ReportService>();
+            builder.Services.AddScoped<WarehouseReportService>();
+            builder.Services.AddScoped<WarehouseLogReportService>();
+            builder.Services.AddScoped<ClientReportService>();
+            builder.Services.AddScoped<OrderReportService>();
 
 
 

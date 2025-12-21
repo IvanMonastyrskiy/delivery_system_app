@@ -6,8 +6,19 @@
 @inject NavigationManager Navigation
 @inject IJSRuntime JsRuntime
 @inject UserSessionService Session
+@inject OrderReportService OrderReportService
+@using System.Text
 
 <h3>Заказы</h3>
+<span>Экспорт</span>
+
+<button class="btn btn-success btn-sm" @onclick="ExportOrdersExcel">
+    <i class="bi bi-file-earmark-spreadsheet"></i> Excel
+</button>
+
+<button class="btn btn-primary btn-sm" @onclick="ExportOrdersHtml">
+    <i class="bi bi-file-earmark-text"></i> HTML
+</button>
 
 @if (!Session.IsLoggedIn)
 {
@@ -134,4 +145,38 @@ else
         "Отменён" => "danger",
         _ => "dark"
     };
+    private async Task ExportOrdersExcel()
+    {
+        if (orders == null || !orders.Any()) return;
+
+        try
+        {
+            var filePath = await OrderReportService.GenerateExcelAsync(orders);
+
+            await Launcher.Default.OpenAsync(new OpenFileRequest
+            {
+                File = new ReadOnlyFile(filePath)
+            });
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Ошибка Excel: {ex.Message}");
+        }
+    }
+
+    private async Task ExportOrdersHtml()
+    {
+        if (orders == null || !orders.Any()) return;
+
+        var html = OrderReportService.GenerateHtml(orders);
+        var fileName = $"Orders_{DateTime.Now:yyyyMMdd_HHmmss}.html";
+        var bytes = Encoding.UTF8.GetBytes(html);
+
+        await JsRuntime.InvokeVoidAsync(
+            "saveAsFile",
+            fileName,
+            Convert.ToBase64String(bytes)
+        );
+    }
+
 }

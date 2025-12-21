@@ -3,11 +3,26 @@
 @using DeliverySystemApp.Services
 @inject ClientService ClientService
 @inject NavigationManager Navigation
+@inject ClientReportService ClientReportService
+@inject IJSRuntime JS
+@using System.Text
+@using Microsoft.Maui.ApplicationModel
+@using Microsoft.Maui.Storage
 
 <h3 class="clients-header">
     <span>Клиенты</span>
     <button class="btn btn-primary" @onclick="AddNewClient">Добавить клиента</button>
 </h3>
+<span>Экспорт</span>
+<div class="d-flex gap-2">
+    <button class="btn btn-success btn-sm" @onclick="ExportClientsExcel">
+        <i class="bi bi-file-earmark-spreadsheet"></i> Excel
+    </button>
+
+    <button class="btn btn-primary btn-sm" @onclick="ExportClientsHtml">
+        <i class="bi bi-file-earmark-text"></i> HTML
+    </button>
+</div>
 
 @if (clients == null)
 {
@@ -65,4 +80,38 @@ else
         await ClientService.DeleteClientAsync(id);
         clients = await ClientService.GetClientsAsync();
     }
+    private async Task ExportClientsExcel()
+    {
+        if (clients == null || !clients.Any()) return;
+
+        try
+        {
+            var filePath = await ClientReportService.GenerateExcelAsync(clients);
+
+            await Launcher.Default.OpenAsync(new OpenFileRequest
+            {
+                File = new ReadOnlyFile(filePath)
+            });
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Ошибка Excel: {ex.Message}");
+        }
+    }
+
+    private async Task ExportClientsHtml()
+    {
+        if (clients == null || !clients.Any()) return;
+
+        var html = ClientReportService.GenerateHtml(clients);
+        var fileName = $"Clients_{DateTime.Now:yyyyMMdd_HHmmss}.html";
+        var bytes = Encoding.UTF8.GetBytes(html);
+
+        await JS.InvokeVoidAsync(
+            "saveAsFile",
+            fileName,
+            Convert.ToBase64String(bytes)
+        );
+    }
+
 }

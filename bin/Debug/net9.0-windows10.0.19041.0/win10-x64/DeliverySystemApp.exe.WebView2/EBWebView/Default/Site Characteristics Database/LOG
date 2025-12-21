@@ -1,3 +1,2 @@
-2025/12/15-17:22:18.494 448c Reusing MANIFEST D:\PISdelivery\DeliverySystemApp\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\DeliverySystemApp.exe.WebView2\EBWebView\Default\Site Characteristics Database/MANIFEST-000001
-2025/12/15-17:22:18.496 448c Recovering log #3
-2025/12/15-17:22:18.496 448c Reusing old log D:\PISdelivery\DeliverySystemApp\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\DeliverySystemApp.exe.WebView2\EBWebView\Default\Site Characteristics Database/000003.log 
+2025/12/21-16:34:19.972 2020 Creating DB D:\PISdelivery\DeliverySystemApp\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\DeliverySystemApp.exe.WebView2\EBWebView\Default\Site Characteristics Database since it was missing.
+2025/12/21-16:34:20.149 2020 Reusing MANIFEST D:\PISdelivery\DeliverySystemApp\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\DeliverySystemApp.exe.WebView2\EBWebView\Default\Site Characteristics Database/MANIFEST-000001
